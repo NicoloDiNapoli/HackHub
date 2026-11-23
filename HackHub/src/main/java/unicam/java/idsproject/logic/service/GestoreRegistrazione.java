@@ -1,5 +1,6 @@
 package unicam.java.idsproject.logic.service;
 
+import lombok.Data;
 import unicam.java.idsproject.model.repository.HackathonRepository;
 import unicam.java.idsproject.model.repository.RegistrazioneRepository;
 import unicam.java.idsproject.model.repository.TeamRepository;
@@ -11,22 +12,14 @@ import unicam.java.idsproject.model.entita.Team;
 
 import java.time.LocalDateTime;
 
+@Data
 public class GestoreRegistrazione {
-    private GestoreHackathon gestoreHackathon;
-    private GestoreTeam gestoreTeam;
+
     private TeamRepository teamRepository;
-    private UtenteRegistratoRepository utenteRegistratoRepository;
     private HackathonRepository hackathonRepository;
     private RegistrazioneRepository registrazioneRepository;
 
-    public GestoreRegistrazione(GestoreHackathon gestoreHackathon, GestoreTeam gestoreTeam, TeamRepository teamRepository, UtenteRegistratoRepository utenteRegistratoRepository, HackathonRepository hackathonRepository) {
-        this.gestoreHackathon = gestoreHackathon;
-        this.gestoreTeam = gestoreTeam;
-        this.teamRepository = teamRepository;
-        this.utenteRegistratoRepository = utenteRegistratoRepository;
-        this.hackathonRepository = hackathonRepository;
-    }
-
+    //TODO DA CONTROLLARE
     public String iscriviTeam(Long idHackathon, Long idTeam) {
         Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
         if(hackathon == null)

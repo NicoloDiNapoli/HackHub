@@ -1,6 +1,8 @@
 package unicam.java.idsproject.logic.service;
 
 import lombok.Data;
+import unicam.java.idsproject.controller.DTO.request.InviaRichiestSupportoRequest;
+import unicam.java.idsproject.controller.DTO.request.ProponiCallRequest;
 import unicam.java.idsproject.model.entita.*;
 import unicam.java.idsproject.model.enumerazione.StatoHackathon;
 import unicam.java.idsproject.model.enumerazione.StatoRichiesta;
@@ -16,7 +18,9 @@ public class GestoreCall {
     private HackathonRepository hackathonRepository;
     private UtenteRegistratoRepository utenteRegistratoRepository;
     private RegistrazioneRepository registrazioneRepository;
+    //private CalendarService calendarService;
 
+    //TODO DA CONTROLLARE
     public String gestisciCall(Long idCall, boolean scelta){
         Call call = callRepository.cercaCallId(idCall);
         RichiestaSupporto richiesta = call.getRichiestaSupporto();
@@ -34,8 +38,9 @@ public class GestoreCall {
         }
     }
 
-    public String inviaRichiestaSupporto(Long idTeam, Long idHackathon, String descrizione){
-        if(descrizione == null || descrizione.isBlank()) throw new IllegalArgumentException("Errore, descrizione non valida");
+    //TODO DA CONTROLLARE
+    public String inviaRichiestaSupporto(Long idTeam, Long idHackathon, InviaRichiestSupportoRequest request){
+        if(request.getDescrizione() == null || request.getDescrizione().isBlank()) throw new IllegalArgumentException("Errore, descrizione non valida");
 
         Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
 
@@ -47,12 +52,13 @@ public class GestoreCall {
 
         if(registrazione == null) throw new IllegalArgumentException("Errore, team non iscritto");
 
-        RichiestaSupporto richiestaSupporto = new RichiestaSupporto(descrizione, LocalDateTime.now(), registrazione, StatoRichiesta.IN_ATTESA);
+        RichiestaSupporto richiestaSupporto = new RichiestaSupporto(request.getDescrizione(), LocalDateTime.now(), registrazione, StatoRichiesta.IN_ATTESA);
         richiestaSupportoRepository.save(richiestaSupporto);
 
         return "Richiesta creata con successo";
     }
 
+    //TODO DA CONTROLLARE
     public List<RichiestaSupporto> visualizzaRichieste(Long idMentore, Long idHackathon){
         Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
         if(hackathon == null) throw new IllegalArgumentException("Errore, hackathon non trovato");
@@ -68,7 +74,8 @@ public class GestoreCall {
         return richiestaSupportoRepository.cercaRichiesteInAttesa(idHackathon);
     }
 
-    public String proponiCall(Long idRichiesta, Long idMentore, LocalDateTime data){
+    //TODO DA CONTROLLARE
+    public String proponiCall(Long idRichiesta, Long idMentore, ProponiCallRequest request){
         RichiestaSupporto richiesta = richiestaSupportoRepository.cercaRichiesta(idRichiesta);
         if(richiesta == null) throw new IllegalArgumentException("Errore, richiesta non trovata");
 
@@ -87,7 +94,7 @@ public class GestoreCall {
                 throw new IllegalArgumentException("Errore, mentore non assegnato all'hackathon");
         });
 
-        if(data.isBefore(hackathon.getDataInizio()) || data.isAfter(hackathon.getDataFine()))
+        if(request.getData().isBefore(hackathon.getDataInizio()) || request.getData().isAfter(hackathon.getDataFine()))
             throw new IllegalArgumentException("Errore, data non valida");
 
         //TODO CAPIRE COME GETSIRE CALENDAR
@@ -101,7 +108,7 @@ public class GestoreCall {
                 .filter(mentoreHackathon ->
                         mentoreHackathon.getUtente().equals(utenteMentore)).findFirst()
                 .orElse(null);
-        Call call = new Call(data, link, richiesta, mentore);
+        Call call = new Call(request.getData(), link, richiesta, mentore);
         callRepository.save(call);
 
         richiesta.setCall(call);
@@ -111,6 +118,7 @@ public class GestoreCall {
         return "Call proposta con successo";
     }
 
+    //TODO DA CONTROLLARE
     public List<Call> visualizzaCall(Long idTeam, Long idHackathon){
         Registrazione registrazione = registrazioneRepository.cercaTeamIscritto(idTeam, idHackathon);
         if(registrazione == null) throw new IllegalArgumentException("Errore, team non iscritto");

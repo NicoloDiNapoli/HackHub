@@ -15,7 +15,7 @@ public class HackathonBuilder {
     private LocalDateTime dataInizio;
     private LocalDateTime dataFine;
     private String luogo;
-    private float premio;
+    private double premio;
     private StatoHackathon statoHackathon = StatoHackathon.IN_ISCRIZIONE;
     private int dimensioneTeamMax;
     private UtenteRegistrato giudice;
@@ -50,7 +50,7 @@ public class HackathonBuilder {
     public HackathonBuilder setDataInizio(LocalDateTime inizio) { this.dataInizio = inizio; return this; }
     public HackathonBuilder setDataFine(LocalDateTime fine) { this.dataFine = fine; return this; }
     public HackathonBuilder setLuogo(String luogo) { this.luogo = luogo; return this; }
-    public HackathonBuilder setPremio(float premio) { this.premio = premio; return this; }
+    public HackathonBuilder setPremio(double premio) { this.premio = premio; return this; }
     public HackathonBuilder setStatoHackathon(StatoHackathon stato) { this.statoHackathon = stato; return this; }
     public HackathonBuilder setDimensioneTeamMax(int membri) { this.dimensioneTeamMax = membri; return this; }
     public HackathonBuilder setGiudice(UtenteRegistrato giudice) { this.giudice = giudice; return this; }

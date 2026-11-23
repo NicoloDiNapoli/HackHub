@@ -27,4 +27,10 @@ public interface UtenteRegistratoRepository extends JpaRepository<UtenteRegistra
         return findAllByNomeIn(nomiUtente);
     }
 
+     UtenteRegistrato findFirstByEmail(String email);
+
+    default UtenteRegistrato cercaUtenteByEmail(String emailUtente) {
+        return findFirstByEmail(emailUtente);
+    }
+
 }

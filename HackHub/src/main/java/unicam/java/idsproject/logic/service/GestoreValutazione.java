@@ -1,6 +1,8 @@
 package unicam.java.idsproject.logic.service;
 
 
+import lombok.Data;
+import unicam.java.idsproject.controller.DTO.request.ValutaSottomissioneRequest;
 import unicam.java.idsproject.model.repository.HackathonRepository;
 import unicam.java.idsproject.model.repository.SottomissioneRepository;
 import unicam.java.idsproject.model.entita.Hackathon;
@@ -8,14 +10,15 @@ import unicam.java.idsproject.model.entita.Sottomissione;
 import unicam.java.idsproject.model.enumerazione.StatoHackathon;
 import unicam.java.idsproject.model.entita.Valutazione;
 
-
+@Data
 public class GestoreValutazione {
 
     private SottomissioneRepository sottomissioneRepository;
     private HackathonRepository hackathonRepository;
 
-    public String valutaSottomissione(Long idHackathon, Long idTeam, int voto, String giudizio, Long idGiudice) {
-        if(voto < 0 || voto > 10)
+    //TODO DA CONTROLLARE
+    public String valutaSottomissione(Long idHackathon, Long idTeam, Long idGiudice, ValutaSottomissioneRequest request) {
+        if(request.getVoto() < 0 || request.getVoto() > 10)
             throw new IllegalArgumentException("Errore, voto fuori intervallo (0 - 10)");
 
         Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
@@ -30,7 +33,7 @@ public class GestoreValutazione {
         if(sottomissione == null)
             throw new IllegalArgumentException("Errore, sottomissione non trovata");
 
-        Valutazione valutazione = new Valutazione(giudizio, voto, idGiudice);
+        Valutazione valutazione = new Valutazione(request.getGiudizio(), request.getVoto(), hackathon.getGiudice());
         sottomissione.setValutazione(valutazione);
         sottomissioneRepository.save(sottomissione);
 

@@ -1,5 +1,7 @@
 package unicam.java.idsproject.logic.service;
 
+import lombok.Data;
+import unicam.java.idsproject.controller.DTO.request.CreaTeamRequest;
 import unicam.java.idsproject.model.repository.TeamRepository;
 import unicam.java.idsproject.model.repository.UtenteRegistratoRepository;
 import unicam.java.idsproject.model.entita.Invito;
@@ -8,23 +10,16 @@ import unicam.java.idsproject.model.entita.UtenteRegistrato;
 
 import java.util.List;
 
-
+@Data
 public class GestoreTeam {
 
     private final UtenteRegistratoRepository utenteRegistratoRepository;
     private final TeamRepository teamRepository;
     private final GestoreInvito gestoreInvito;
 
-    public GestoreTeam(UtenteRegistratoRepository utenteRegistratoRepository,
-                       TeamRepository teamRepository,
-                       GestoreInvito gestoreInvito) {
-        this.utenteRegistratoRepository = utenteRegistratoRepository;
-        this.teamRepository = teamRepository;
-        this.gestoreInvito = gestoreInvito;
-    }
-
-    public String creaTeam(Long idCreatore, List<UtenteRegistrato> utenti, String nomeTeam) {
-        if(teamRepository.cercaTeamByNome(nomeTeam) != null)
+    //TODO DA CORREGGERE CON IL SEQUENCE
+    public String creaTeam(Long idCreatore, CreaTeamRequest request) {
+        if(teamRepository.cercaTeamByNome(request.getNomeTeam()) != null)
             throw new IllegalArgumentException("Errore, nomeTeam già esistente");
 
         UtenteRegistrato creatore = utenteRegistratoRepository.cercaUtenteId(idCreatore);
@@ -54,5 +49,7 @@ public class GestoreTeam {
 
         return "Team creato con successo";
     }
+
+
 
  }

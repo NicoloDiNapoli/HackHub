@@ -8,6 +8,7 @@ import unicam.java.idsproject.model.entita.UtenteRegistrato;
 import java.util.List;
 
 public interface InvitoRepository extends JpaRepository<Invito, Long> {
+
     default Invito cercaInvito(Long idInvito) {
         return findById(idInvito).orElse(null);
     }
@@ -18,6 +19,4 @@ public interface InvitoRepository extends JpaRepository<Invito, Long> {
         return findByInvitato_IdUtente(idUtenteRegistrato);
     }
 
-    // serve al controllo "utente gia' invitato nel team" (manca nel sequence di InvitaUtenti)
-    boolean existsByTeamAndInvitato(Team team, UtenteRegistrato invitato);
 }

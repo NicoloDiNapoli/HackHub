@@ -7,6 +7,7 @@ import unicam.java.idsproject.model.enumerazione.StatoRichiesta;
 import java.util.List;
 
 public interface RichiestaSupportoRepository extends JpaRepository<RichiestaSupporto, Long> {
+
     default RichiestaSupporto cercaRichiesta(Long idRichiesta) {
         return findById(idRichiesta).orElse(null);
     }

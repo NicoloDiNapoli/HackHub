@@ -1,6 +1,7 @@
 package unicam.java.idsproject.logic.service;
 
 import lombok.Data;
+import unicam.java.idsproject.controller.DTO.request.CreaHackathonRequest;
 import unicam.java.idsproject.designPattern.builder.HackathonBuilder;
 import unicam.java.idsproject.model.entita.Hackathon;
 import unicam.java.idsproject.model.entita.Registrazione;
@@ -17,40 +18,36 @@ import java.util.Objects;
 
 @Data
 public class GestoreHackathon {
+
     private UtenteRegistratoRepository utenteRegistratoRepository;
     private HackathonRepository hackathonRepository;
     private TeamRepository teamRepository;
     private RegistrazioneRepository registrazioneRepository;
-    //private GestoreIscrizioni gestoreIscrizioni;
 
-    public String creaHackathon(Long idOrganizzatore, String regolamento,
-                                LocalDateTime scadenzaIscrizioni, LocalDateTime dataInizio,
-                                LocalDateTime dataFine, String luogo, float premioInDenaro,
-                                int dimensioneTeam, String nomeGiudice,
-                                List<String> nomeMentori, String nome) {
 
-        if(!controllaDati(idOrganizzatore, regolamento, scadenzaIscrizioni,
-                dataInizio, dataFine, luogo, premioInDenaro, dimensioneTeam, nomeGiudice, nomeMentori, nome))
+    public String creaHackathon(Long idOrganizzatore, CreaHackathonRequest request) {
+
+        if(!controllaDati(idOrganizzatore, request))
             return "Vincoli non rispettati";
 
         UtenteRegistrato utenteOrganizzatore = utenteRegistratoRepository.cercaUtenteId(idOrganizzatore);
         if(utenteOrganizzatore == null) throw new IllegalArgumentException("Errore, utente non trovato");
 
-        UtenteRegistrato utenteGiudice = utenteRegistratoRepository.cercaUtenteByNome(nomeGiudice);
+        UtenteRegistrato utenteGiudice = utenteRegistratoRepository.cercaUtenteByNome(request.getNomeGiudice());
         if(utenteGiudice == null) throw new IllegalArgumentException("Errore, utente non trovato");
 
-        List<UtenteRegistrato> utentiMentore = utenteRegistratoRepository.cercaUtentiByNome(nomeMentori);
+        List<UtenteRegistrato> utentiMentore = utenteRegistratoRepository.cercaUtentiByNome(request.getNomiMentori());
 
         Hackathon hackathon = new HackathonBuilder()
-                .setNome(nome)
-                .setRegolamento(regolamento)
-                .setScadenzaIscrizioni(scadenzaIscrizioni)
-                .setDataInizio(dataInizio)
-                .setDataFine(dataFine)
-                .setLuogo(luogo)
-                .setPremio(premioInDenaro)
+                .setNome(request.getNome())
+                .setRegolamento(request.getRegolamento())
+                .setScadenzaIscrizioni(request.getScadenzaIscrizioni())
+                .setDataInizio(request.getDataInizio())
+                .setDataFine(request.getDataFine())
+                .setLuogo(request.getLuogo())
+                .setPremio(request.getPremio())
                 .setStatoHackathon(StatoHackathon.IN_ISCRIZIONE)
-                .setDimensioneTeamMax(dimensioneTeam)
+                .setDimensioneTeamMax(request.getDimensioneTeamMax())
                 .setGiudice(utenteGiudice)
                 .setMentori(utentiMentore)
                 .setOrganizzatore(utenteOrganizzatore)
@@ -84,54 +81,55 @@ public class GestoreHackathon {
         return "Vincitore proclamato con successo";
     }
 
-    private boolean controllaDati(Long organizzatore, String regolamento,
-                                  LocalDateTime scadenzaIscrizioni, LocalDateTime dataInizio,
-                                  LocalDateTime dataFine, String luogo, float premioInDenaro,
-                                  int dimensioneTeam, String giudice,
-                                  List<String> mentori, String nome) {
-        if (organizzatore == null)
+    //TODO DA IMPLEMENTARE
+    public String emettiPremio(Long idOrganizzatore, Long idHackathon){
+        return null;
+    }
+
+    private boolean controllaDati(Long idOrganizzatore, CreaHackathonRequest request) {
+        if (idOrganizzatore == null)
             throw new IllegalArgumentException("Null organizzatore");
-        if (regolamento == null || regolamento.isBlank())
+        if (request.getRegolamento() == null || request.getRegolamento().isBlank())
             throw new IllegalArgumentException("Null o vuoto regolamento");
-        if (scadenzaIscrizioni == null)
+        if (request.getScadenzaIscrizioni() == null)
             throw new IllegalArgumentException("Null scadenzaIscrizioni");
-        if (dataInizio == null)
+        if (request.getDataInizio() == null)
             throw new IllegalArgumentException("Null dataInizio");
-        if (dataFine == null)
+        if (request.getDataFine() == null)
             throw new IllegalArgumentException("Null dataFine");
-        if (luogo == null || luogo.isBlank())
+        if (request.getLuogo() == null || request.getLuogo().isBlank())
             throw new IllegalArgumentException("Null o vuoto luogo");
-        if (giudice == null)
+        if (request.getNomeGiudice() == null)
             throw new IllegalArgumentException("Null giudice");
-        if (premioInDenaro < 0) {
+        if (request.getPremio() < 0) {
             throw new IllegalStateException("Il premio non può essere negativo.");
         }
-        if (dimensioneTeam <= 0) {
+        if (request.getDimensioneTeamMax() <= 0) {
             throw new IllegalStateException("La dimensione massima del team deve essere almeno 1.");
         }
-        if (!scadenzaIscrizioni.isBefore(dataInizio)) {
+        if (!request.getScadenzaIscrizioni().isBefore(request.getDataInizio())) {
             throw new IllegalStateException("La scadenza delle iscrizioni deve essere precedente alla data di inizio.");
         }
 
-        if (!dataInizio.isBefore(dataFine)) {
+        if (!request.getDataInizio().isBefore(request.getDataFine())) {
             throw new IllegalStateException("La data di inizio deve essere precedente alla data di fine.");
         }
 
-        if (mentori != null) {
-            for (String utenteMentore : mentori) {
+        if (request.getNomiMentori() != null) {
+            for (String utenteMentore : request.getNomiMentori()) {
                 if (utenteMentore == null) {
                     throw new IllegalStateException("La lista dei mentori non può contenere elementi null.");
                 }
-                if (utenteMentore.equals(giudice)) {
+                if (utenteMentore.equals(request.getNomeGiudice())) {
                     throw new IllegalStateException("Il giudice non può ricoprire anche il ruolo di mentore.");
                 }
             }
-            long mentoriUnici = mentori.stream().distinct().count();
-            if (mentoriUnici != mentori.size()) {
+            long mentoriUnici = request.getNomiMentori().stream().distinct().count();
+            if (mentoriUnici != request.getNomiMentori().size()) {
                 throw new IllegalStateException("La lista dei mentori contiene utenti duplicati.");
             }
         }
-        if (nome == null || nome.isBlank())
+        if (request.getNome() == null || request.getNome().isBlank())
             throw new IllegalArgumentException("Null o vuoto nome");
         return true;
     }

@@ -16,16 +16,15 @@ public class Valutazione {
     private Long idValutazione;
 
     private String giudizio;
-    private int punteggio;
+    private double voto;
 
-    // in teoria è stata rimossa, da vedere se va bene cosi, intanto la lascio
     @ManyToOne
-    private Long idGiudice;
+    private Giudice giudice;
 
 
-    public Valutazione(String giudizio, int punteggio, Long idGiudice) {
+    public Valutazione(String giudizio, double voto, Giudice giudice) {
         this.giudizio = giudizio;
-        this.punteggio = punteggio;
-        this.idGiudice = idGiudice;
+        this.voto = voto;
+        this.giudice = giudice;
     }
 }

@@ -24,7 +24,7 @@ public class UtenteRegistrato {
 
     @OneToMany(mappedBy = "invitato", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Invito> inviti;
-    private List<MembroStaff> ruoliStaff;
+
 
     public UtenteRegistrato(String nomeUtente, String nome, String cognome, String email) {
         this.nomeUtente = nomeUtente;

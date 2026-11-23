@@ -10,12 +10,15 @@ import lombok.NoArgsConstructor;
 public class Sottomissione {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long idSottomissione;
     private String file;
     private String titolo;
 
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     private Valutazione valutazione;
+
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    private Registrazione registrazione;
 
     public Sottomissione( String file, String titolo) {
         this.file = file;

@@ -8,6 +8,7 @@ import unicam.java.idsproject.model.entita.Call;
 import java.util.List;
 
 public interface CallRepository extends JpaRepository<Call, Long> {
+
     default Call cercaCallId(Long idCall) {
         return findById(idCall).orElse(null);
     }

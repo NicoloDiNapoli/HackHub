@@ -1,8 +1,10 @@
 package unicam.java.idsproject.logic.service;
 
 
-//import unicam.java.idsproject.model.repository.InvitoRespository;
+
+import lombok.Data;
 import unicam.java.idsproject.model.repository.InvitoRepository;
+import unicam.java.idsproject.model.repository.TeamRepository;
 import unicam.java.idsproject.model.repository.UtenteRegistratoRepository;
 import unicam.java.idsproject.model.entita.Invito;
 import unicam.java.idsproject.model.entita.Team;
@@ -10,11 +12,13 @@ import unicam.java.idsproject.model.entita.UtenteRegistrato;
 
 import java.util.List;
 
-
+@Data
 public class GestoreInvito {
     private UtenteRegistratoRepository utenteRegistratoRepository;
     private InvitoRepository invitoRepository;
+    private TeamRepository teamRepository;
 
+    //TODO DA CONTROLLARE
     public List<Invito> visualizzaInviti(Long idUtenteRegistrato){
         List<Invito> inviti = invitoRepository.cercaInviti(idUtenteRegistrato);
 
@@ -24,7 +28,10 @@ public class GestoreInvito {
         return inviti;
     }
 
-    public String gestisciInvito(Invito invito, Long idUtenteRegistrato, boolean scelta){
+    //TODO DA CONTROLLARE
+    public String gestisciInvito(Long idInvito, Long idUtenteRegistrato, boolean scelta){
+
+        Invito invito = invitoRepository.findById(idInvito).orElse(null); //TODO DA CORREGGERE
         if(invito == null)
             throw new IllegalArgumentException("Invito non trovato");
 
@@ -44,9 +51,10 @@ public class GestoreInvito {
         return "Invito accettato";
     }
 
-    // +invitaUtente(nomeUtente : String, team : Team) : String
-    public String invitaUtente(String nomeUtente, Team team){
+    //TODO DA CONTROLLARE
+    public String invitaUtente(String nomeUtente, Long idTeam){
         UtenteRegistrato utente = utenteRegistratoRepository.cercaUtenteByNome(nomeUtente);
+        Team team = teamRepository.findById(idTeam).orElse(null); //TODO DA CORREGGERE
         if(utente == null)
             throw new IllegalArgumentException("Errore, utente non trovato");
 
