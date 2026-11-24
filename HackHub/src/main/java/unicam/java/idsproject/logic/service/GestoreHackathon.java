@@ -2,6 +2,7 @@ package unicam.java.idsproject.logic.service;
 
 import lombok.Data;
 import unicam.java.idsproject.controller.DTO.request.CreaHackathonRequest;
+import unicam.java.idsproject.designPattern.adapter.PagamentoService;
 import unicam.java.idsproject.designPattern.builder.HackathonBuilder;
 import unicam.java.idsproject.model.entita.Hackathon;
 import unicam.java.idsproject.model.entita.Registrazione;
@@ -12,31 +13,30 @@ import unicam.java.idsproject.model.repository.RegistrazioneRepository;
 import unicam.java.idsproject.model.repository.TeamRepository;
 import unicam.java.idsproject.model.repository.UtenteRegistratoRepository;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 
 @Data
 public class GestoreHackathon {
-
     private UtenteRegistratoRepository utenteRegistratoRepository;
     private HackathonRepository hackathonRepository;
     private TeamRepository teamRepository;
     private RegistrazioneRepository registrazioneRepository;
+    private PagamentoService pagamentoService;
 
 
     public String creaHackathon(Long idOrganizzatore, CreaHackathonRequest request) {
-
         if(!controllaDati(idOrganizzatore, request))
-            return "Vincoli non rispettati";
+            throw new IllegalArgumentException("Errore, dati non validi");
 
         UtenteRegistrato utenteOrganizzatore = utenteRegistratoRepository.cercaUtenteId(idOrganizzatore);
-        if(utenteOrganizzatore == null) throw new IllegalArgumentException("Errore, utente non trovato");
+        if(utenteOrganizzatore == null) throw new IllegalArgumentException("Errore, organizzatore non trovato");
 
         UtenteRegistrato utenteGiudice = utenteRegistratoRepository.cercaUtenteByNome(request.getNomeGiudice());
-        if(utenteGiudice == null) throw new IllegalArgumentException("Errore, utente non trovato");
+        if(utenteGiudice == null) throw new IllegalArgumentException("Errore, giudice non trovato");
 
         List<UtenteRegistrato> utentiMentore = utenteRegistratoRepository.cercaUtentiByNome(request.getNomiMentori());
+        if(utentiMentore.isEmpty()) throw new IllegalArgumentException("Errore, mentori non presenti");
 
         Hackathon hackathon = new HackathonBuilder()
                 .setNome(request.getNome())
@@ -57,19 +57,18 @@ public class GestoreHackathon {
         return "Hackathon creato con successo";
     }
 
-
-
     public String proclamaVincitore(Long idOrganizzatore, Long idHackathon, Long idTeam){
         Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
         if(hackathon == null)
-            throw new IllegalArgumentException("Errore, hackathon non trovato");
+            throw new NullPointerException("Errore, hackathon non trovato");
 
-        if(!Objects.equals(idOrganizzatore, hackathon.getOrganizzatore().getIdMembroStaff()))
+        if(!hackathon.getOrganizzatore().getUtente().getIdUtente().equals(idOrganizzatore))
             throw new IllegalArgumentException("Errore, l'utente non è l'organizzatore dell'hackathon");
 
         Registrazione registrazione = registrazioneRepository.cercaTeamIscritto(idTeam, idHackathon);
         if(registrazione == null)
-            throw new IllegalArgumentException("Errore, team non iscritto");
+            throw new NullPointerException("Errore, team non iscritto");
+
         if(hackathon.getStato() != StatoHackathon.IN_VALUTAZIONE)
             throw new IllegalArgumentException("Errore, hackathon non in valutazione");
 
@@ -81,9 +80,28 @@ public class GestoreHackathon {
         return "Vincitore proclamato con successo";
     }
 
-    //TODO DA IMPLEMENTARE
+    //TODO rendere @Transactional dopo aver portato il progetto su springboot
     public String emettiPremio(Long idOrganizzatore, Long idHackathon){
-        return null;
+        Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
+        if(hackathon == null)
+            throw new IllegalArgumentException("Errore, hackathon non presente");
+
+        if(!hackathon.getOrganizzatore().getUtente().getIdUtente().equals(idOrganizzatore))
+            throw new IllegalArgumentException("Errore non sei un organizzatore");
+
+        if(hackathon.isPremioErogato())
+            throw new RuntimeException("Errore premio già erogato");
+
+        if(hackathon.getStato() != StatoHackathon.CONCLUSO)
+            throw new IllegalArgumentException("Errore, hackathon non concluso");
+
+        if(pagamentoService.emettiPagamento(hackathon.getPremio(), hackathon.getVincitore()))
+            throw new RuntimeException("Errore pagamento non riuscito");
+
+        hackathon.setPremioErogato(true);
+        hackathonRepository.save(hackathon);
+        return "Premio emesso";
+
     }
 
     private boolean controllaDati(Long idOrganizzatore, CreaHackathonRequest request) {

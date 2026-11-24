@@ -17,35 +17,25 @@ public class GestoreTeam {
     private final TeamRepository teamRepository;
     private final GestoreInvito gestoreInvito;
 
-    //TODO DA CORREGGERE CON IL SEQUENCE
     public String creaTeam(Long idCreatore, CreaTeamRequest request) {
-        if(teamRepository.cercaTeamByNome(request.getNomeTeam()) != null)
+        Team team = teamRepository.cercaTeamByNome(request.getNomeTeam());
+        if(team != null)
             throw new IllegalArgumentException("Errore, nomeTeam già esistente");
 
         UtenteRegistrato creatore = utenteRegistratoRepository.cercaUtenteId(idCreatore);
         if(creatore.getTeam() != null)
-            throw new IllegalArgumentException("Errore, creatore fa già parte di un Team");
+            throw new IllegalArgumentException("Errore, utente ha già un team");
 
-        utenti.forEach(utenteRegistrato -> {
-            if(utenteRegistratoRepository.cercaUtenteId(utenteRegistrato.getIdUtente()) == null)
-                throw new IllegalArgumentException("Errore, utente inesistente");
+        List<UtenteRegistrato> invitati = utenteRegistratoRepository.cercaUtentiByNome(request.getNomiUtenti());
 
-            if(utenteRegistrato.getTeam() != null)
-                throw new IllegalArgumentException("Errore, l'utente fa già parte di un Team");
-        });
-
-        Team team = new Team(nomeTeam);
+        team = new Team(request.getNomeTeam());
         teamRepository.save(team);
 
         creatore.setTeam(team);
         utenteRegistratoRepository.save(creatore);
 
-        utenti.forEach(utenteRegistrato -> {
-            Invito invito = new Invito(team, utenteRegistrato);
-            // MODIFICA APPORTATA INFASE DI IMPLEMENTAZIONE
-            // gestoreInvito.inviaInvito(utenteRegistrato.getIdUtente(), invito);
-            gestoreInvito.invitaUtente(utenteRegistrato.getNomeUtente(), team);
-        });
+        for(UtenteRegistrato invitato : invitati)
+            gestoreInvito.invitaUtente(invitato.getNomeUtente(), team.getIdTeam());
 
         return "Team creato con successo";
     }

@@ -19,21 +19,21 @@ public class GestoreRegistrazione {
     private HackathonRepository hackathonRepository;
     private RegistrazioneRepository registrazioneRepository;
 
-    //TODO DA CONTROLLARE
+
     public String iscriviTeam(Long idHackathon, Long idTeam) {
         Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
         if(hackathon == null)
-            throw  new IllegalArgumentException("Errore, Hackathon non trovato");
+            throw new NullPointerException("Errore, Hackathon non trovato");
 
         Team team = teamRepository.cercaTeamById(idTeam);
         if(team == null)
-            throw  new IllegalArgumentException("Errore, Team non trovato");
+            throw new NullPointerException("Errore, Team non trovato");
 
         if(hackathon.getStato() != StatoHackathon.IN_ISCRIZIONE || hackathon.getDimensioneTeamMax() < team.getMembri().size())
-            throw  new IllegalArgumentException("Errore, vincoli non rispettati");
+            throw new IllegalArgumentException("Errore, vincoli non rispettati");
 
         if(registrazioneRepository.cercaTeamIscritto(idTeam, idHackathon) != null)
-            throw  new IllegalArgumentException("Errore, team già iscritto");
+            throw new IllegalArgumentException("Errore, team già iscritto");
 
         Registrazione registrazione = new Registrazione(LocalDateTime.now(), team, hackathon);
         registrazioneRepository.save(registrazione);

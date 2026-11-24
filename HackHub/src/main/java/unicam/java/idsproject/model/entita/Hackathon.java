@@ -26,7 +26,6 @@ public class Hackathon {
     private int dimensioneTeamMax;
     private boolean premioErogato;
 
-
     @OneToOne(cascade = CascadeType.ALL)
     private Registrazione vincitore;
 

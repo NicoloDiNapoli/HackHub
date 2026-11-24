@@ -18,29 +18,26 @@ public class GestoreInvito {
     private InvitoRepository invitoRepository;
     private TeamRepository teamRepository;
 
-    //TODO DA CONTROLLARE
     public List<Invito> visualizzaInviti(Long idUtenteRegistrato){
-        List<Invito> inviti = invitoRepository.cercaInviti(idUtenteRegistrato);
-
-        if(inviti == null)
-            return null;
-
-        return inviti;
+        return invitoRepository.cercaInviti(idUtenteRegistrato);
     }
 
-    //TODO DA CONTROLLARE
-    public String gestisciInvito(Long idInvito, Long idUtenteRegistrato, boolean scelta){
 
-        Invito invito = invitoRepository.findById(idInvito).orElse(null); //TODO DA CORREGGERE
+    public String gestisciInvito(Long idInvito, Long idUtenteRegistrato, boolean scelta){
+        Invito invito = invitoRepository.cercaInvito(idInvito);
         if(invito == null)
             throw new IllegalArgumentException("Invito non trovato");
+
+        UtenteRegistrato utente = utenteRegistratoRepository.cercaUtenteId(idUtenteRegistrato);
 
         if(!scelta) {
             invitoRepository.delete(invito);
             return "Invito rifiutato";
         }
 
-        UtenteRegistrato utente = utenteRegistratoRepository.cercaUtenteId(idUtenteRegistrato);
+        if(!utente.getInviti().contains(invito))
+            throw new IllegalArgumentException("Errore, noon puoi gestire questo invito");
+
         if(utente.getTeam() != null)
             throw new IllegalArgumentException("Errore, l'utente appartiene ad un team");
 
@@ -51,10 +48,13 @@ public class GestoreInvito {
         return "Invito accettato";
     }
 
-    //TODO DA CONTROLLARE
     public String invitaUtente(String nomeUtente, Long idTeam){
+        Team team = teamRepository.cercaTeamById(idTeam);
+        if(team == null)
+            throw new NullPointerException("Errore, team inesistente");
+
         UtenteRegistrato utente = utenteRegistratoRepository.cercaUtenteByNome(nomeUtente);
-        Team team = teamRepository.findById(idTeam).orElse(null); //TODO DA CORREGGERE
+
         if(utente == null)
             throw new IllegalArgumentException("Errore, utente non trovato");
 

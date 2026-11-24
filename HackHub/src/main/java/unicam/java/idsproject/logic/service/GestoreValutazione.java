@@ -23,15 +23,15 @@ public class GestoreValutazione {
 
         Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
         if(hackathon == null)
-            throw new IllegalArgumentException("Errore, non trovato");
+            throw new NullPointerException("Errore, non trovato");
         if(hackathon.getStato() != StatoHackathon.IN_VALUTAZIONE)
             throw new IllegalArgumentException("Errore, non in fase di valutazione");
-        if(hackathon.getGiudice().getIdMembroStaff().equals(idGiudice))
+        if(hackathon.getGiudice().getUtente().getIdUtente().equals(idGiudice))
             throw new IllegalArgumentException("Errore, giudice non assegnato all'Hackathon");
 
         Sottomissione sottomissione = sottomissioneRepository.cercaSottomissione(idHackathon, idTeam);
         if(sottomissione == null)
-            throw new IllegalArgumentException("Errore, sottomissione non trovata");
+            throw new NullPointerException("Errore, sottomissione non trovata");
 
         Valutazione valutazione = new Valutazione(request.getGiudizio(), request.getVoto(), hackathon.getGiudice());
         sottomissione.setValutazione(valutazione);

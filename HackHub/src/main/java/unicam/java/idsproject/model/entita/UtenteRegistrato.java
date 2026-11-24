@@ -13,10 +13,13 @@ public class UtenteRegistrato {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idUtente;
-    @Column(unique = true)
+    @Column(nullable = false, unique = true)
     private String nomeUtente;
     private String nome;
     private String cognome;
+    // pasword non salvata in modo crittografato
+    @Column(nullable = false, length = 100)
+    private String password;
     @Column(unique = true)
     private String email;
     @ManyToOne
@@ -26,10 +29,11 @@ public class UtenteRegistrato {
     private List<Invito> inviti;
 
 
-    public UtenteRegistrato(String nomeUtente, String nome, String cognome, String email) {
+    public UtenteRegistrato(String nomeUtente, String nome, String cognome, String email, String password) {
         this.nomeUtente = nomeUtente;
         this.nome = nome;
         this.cognome = cognome;
         this.email = email;
+        this.password = password;
     }
 }

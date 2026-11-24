@@ -17,7 +17,7 @@ public class Call {
     private LocalDateTime data;
     private String link;
 
-    @OneToOne
+    @OneToOne(mappedBy = "call")
     private RichiestaSupporto richiestaSupporto;
 
     @ManyToOne
