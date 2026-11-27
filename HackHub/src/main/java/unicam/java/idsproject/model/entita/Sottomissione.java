@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class Sottomissione {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long idSottomissione;
     private String file;
     private String titolo;
@@ -17,7 +17,7 @@ public class Sottomissione {
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     private Valutazione valutazione;
 
-    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToOne
     private Registrazione registrazione;
 
     public Sottomissione( String file, String titolo) {

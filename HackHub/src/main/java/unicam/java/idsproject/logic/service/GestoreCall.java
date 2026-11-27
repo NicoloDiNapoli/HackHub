@@ -21,7 +21,7 @@ public class GestoreCall {
     private RegistrazioneRepository registrazioneRepository;
     private CalendarService calendarService;
 
-    public String gestisciCall(Long idCall, boolean scelta){
+    public String gestisciCall(Long idCall, Long idUtente, boolean scelta){
         Call call = callRepository.cercaCallId(idCall);
         if(call == null)
             throw new NullPointerException("Errore, call non trovata");
@@ -30,6 +30,11 @@ public class GestoreCall {
             throw new IllegalArgumentException("Errore, richiesta non proposta");
 
         RichiestaSupporto richiesta = call.getRichiestaSupporto();
+
+        Team team = richiesta.getRegistrazione().getTeam();
+
+        if (team.getMembri().stream().noneMatch(m -> m.getIdUtente().equals(idUtente)))
+            throw new IllegalArgumentException("Errore, l'utente non appartiene al team");
 
         if(scelta){
             richiesta.setStato(StatoRichiesta.CALL_ACCETTATA);

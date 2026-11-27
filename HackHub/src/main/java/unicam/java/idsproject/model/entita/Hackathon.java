@@ -13,7 +13,7 @@ import java.util.List;
 @NoArgsConstructor
 public class Hackathon {
     @Id
-    @GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long idHackathon;
 
     private String nome;
@@ -26,7 +26,7 @@ public class Hackathon {
     private int dimensioneTeamMax;
     private boolean premioErogato;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne
     private Registrazione vincitore;
 
     @OneToMany(mappedBy = "hackathon", cascade = CascadeType.ALL, orphanRemoval = true)

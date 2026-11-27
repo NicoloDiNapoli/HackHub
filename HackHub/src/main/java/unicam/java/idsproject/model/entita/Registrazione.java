@@ -5,19 +5,21 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Data
+@Table(uniqueConstraints = @UniqueConstraint(columnNames = {"team_id_team", "hackathon_id_hackathon"}))
 @NoArgsConstructor
 public class Registrazione {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long idRegistrazione;
 
     private LocalDateTime dataRegistrazione;
 
-    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToOne(mappedBy = "registrazione", cascade = CascadeType.ALL, orphanRemoval = true)
     private Sottomissione sottomissione;
 
     @ManyToOne
@@ -26,8 +28,8 @@ public class Registrazione {
     @ManyToOne
     private Hackathon hackathon;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<RichiestaSupporto> richiesteSupporto;
+    @OneToMany(mappedBy = "registrazione", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<RichiestaSupporto> richiesteSupporto = new ArrayList<RichiestaSupporto>();
 
     public Registrazione(LocalDateTime dataRegistrazione, Team team, Hackathon hackathon) {
         this.dataRegistrazione = dataRegistrazione;

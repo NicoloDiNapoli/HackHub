@@ -2,6 +2,7 @@ package unicam.java.idsproject.logic.service;
 
 import lombok.Data;
 import unicam.java.idsproject.controller.DTO.request.CreaHackathonRequest;
+import unicam.java.idsproject.controller.DTO.request.InviaSegnalazioneRequest;
 import unicam.java.idsproject.designPattern.adapter.PagamentoService;
 import unicam.java.idsproject.designPattern.builder.HackathonBuilder;
 import unicam.java.idsproject.model.entita.Hackathon;
@@ -150,6 +151,17 @@ public class GestoreHackathon {
         if (request.getNome() == null || request.getNome().isBlank())
             throw new IllegalArgumentException("Null o vuoto nome");
         return true;
+    }
+
+    private List<Hackathon> visualizzaHackathon(){
+        return hackathonRepository.findAll();
+    }
+
+    private String inviaSegnalazione(Long idMentore, Long idHackathon, InviaSegnalazioneRequest request){
+
+
+
+        return "Team non registrato all'hackathon";
     }
 }
 

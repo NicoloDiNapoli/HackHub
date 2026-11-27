@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -11,7 +12,7 @@ import java.util.List;
 @NoArgsConstructor
 public class UtenteRegistrato {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long idUtente;
     @Column(nullable = false, unique = true)
     private String nomeUtente;
@@ -26,7 +27,7 @@ public class UtenteRegistrato {
     private Team team;
 
     @OneToMany(mappedBy = "invitato", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Invito> inviti;
+    private List<Invito> inviti = new ArrayList<Invito>();
 
 
     public UtenteRegistrato(String nomeUtente, String nome, String cognome, String email, String password) {

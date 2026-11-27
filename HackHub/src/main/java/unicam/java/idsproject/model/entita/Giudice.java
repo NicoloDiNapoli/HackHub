@@ -6,6 +6,7 @@ import jakarta.persistence.OneToOne;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -15,8 +16,8 @@ public class Giudice extends MembroStaff {
     @OneToOne
     private Hackathon hackathon;
 
-    @OneToMany
-    private List<Valutazione> valutazioniEffettuate;
+    @OneToMany(mappedBy = "giudice")
+    private List<Valutazione> valutazioniEffettuate = new ArrayList<Valutazione>();
 
     public Giudice(UtenteRegistrato utente, Hackathon hackathon) {
         setUtente(utente);

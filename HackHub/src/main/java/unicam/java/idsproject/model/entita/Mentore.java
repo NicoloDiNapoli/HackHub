@@ -7,6 +7,7 @@ import jakarta.persistence.OneToMany;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -17,7 +18,7 @@ public class Mentore extends MembroStaff {
     private Hackathon hackathon;
 
     @OneToMany(mappedBy = "mentore", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Call> callProposte;
+    private List<Call> callProposte = new ArrayList<>();
 
     public Mentore(UtenteRegistrato utente, Hackathon hackathon) {
         setUtente(utente);

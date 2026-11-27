@@ -9,15 +9,16 @@ import java.time.LocalDateTime;
 @Entity
 @Data
 @NoArgsConstructor
+@Table(name = "call_supporto")
 public class Call {
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long idCall;
 
     private LocalDateTime data;
     private String link;
 
-    @OneToOne(mappedBy = "call")
+    @OneToOne
     private RichiestaSupporto richiestaSupporto;
 
     @ManyToOne
