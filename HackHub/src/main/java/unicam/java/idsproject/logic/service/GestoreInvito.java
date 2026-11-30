@@ -1,8 +1,6 @@
 package unicam.java.idsproject.logic.service;
 
-
-
-import lombok.Data;
+import org.springframework.stereotype.Service;
 import unicam.java.idsproject.model.repository.InvitoRepository;
 import unicam.java.idsproject.model.repository.TeamRepository;
 import unicam.java.idsproject.model.repository.UtenteRegistratoRepository;
@@ -12,7 +10,7 @@ import unicam.java.idsproject.model.entita.UtenteRegistrato;
 
 import java.util.List;
 
-@Data
+@Service
 public class GestoreInvito {
     private UtenteRegistratoRepository utenteRegistratoRepository;
     private InvitoRepository invitoRepository;

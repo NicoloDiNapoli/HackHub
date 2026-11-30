@@ -1,7 +1,8 @@
 package unicam.java.idsproject.logic.service;
 
 
-import lombok.Data;
+
+import org.springframework.stereotype.Service;
 import unicam.java.idsproject.controller.DTO.request.ValutaSottomissioneRequest;
 import unicam.java.idsproject.model.repository.HackathonRepository;
 import unicam.java.idsproject.model.repository.SottomissioneRepository;
@@ -10,13 +11,13 @@ import unicam.java.idsproject.model.entita.Sottomissione;
 import unicam.java.idsproject.model.enumerazione.StatoHackathon;
 import unicam.java.idsproject.model.entita.Valutazione;
 
-@Data
+@Service
 public class GestoreValutazione {
 
     private SottomissioneRepository sottomissioneRepository;
     private HackathonRepository hackathonRepository;
 
-    //TODO DA CONTROLLARE
+
     public String valutaSottomissione(Long idHackathon, Long idTeam, Long idGiudice, ValutaSottomissioneRequest request) {
         if(request.getVoto() < 0 || request.getVoto() > 10)
             throw new IllegalArgumentException("Errore, voto fuori intervallo (0 - 10)");
@@ -26,7 +27,7 @@ public class GestoreValutazione {
             throw new NullPointerException("Errore, non trovato");
         if(hackathon.getStato() != StatoHackathon.IN_VALUTAZIONE)
             throw new IllegalArgumentException("Errore, non in fase di valutazione");
-        if(hackathon.getGiudice().getUtente().getIdUtente().equals(idGiudice))
+        if(!hackathon.getGiudice().getUtente().getIdUtente().equals(idGiudice))
             throw new IllegalArgumentException("Errore, giudice non assegnato all'Hackathon");
 
         Sottomissione sottomissione = sottomissioneRepository.cercaSottomissione(idHackathon, idTeam);
@@ -36,7 +37,6 @@ public class GestoreValutazione {
         Valutazione valutazione = new Valutazione(request.getGiudizio(), request.getVoto(), hackathon.getGiudice());
         sottomissione.setValutazione(valutazione);
         sottomissioneRepository.save(sottomissione);
-
         return "Valutazione inserita con successo";
     }
 }

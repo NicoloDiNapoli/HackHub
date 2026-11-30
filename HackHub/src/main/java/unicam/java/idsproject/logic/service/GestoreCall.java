@@ -1,6 +1,7 @@
 package unicam.java.idsproject.logic.service;
 
-import lombok.Data;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import unicam.java.idsproject.controller.DTO.request.InviaRichiestSupportoRequest;
 import unicam.java.idsproject.controller.DTO.request.ProponiCallRequest;
 import unicam.java.idsproject.designPattern.adapter.CalendarService;
@@ -12,7 +13,7 @@ import unicam.java.idsproject.model.repository.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
-@Data
+@Service
 public class GestoreCall {
     private CallRepository callRepository;
     private RichiestaSupportoRepository richiestaSupportoRepository;
@@ -82,16 +83,21 @@ public class GestoreCall {
         if(hackathon.getStato() != StatoHackathon.IN_CORSO)
             throw new IllegalArgumentException("Errore, hackathon non in corso");
 
-        //Controllo che nei mentori dell'hackathon non c'è l'idMentore, in caso lancio un errore
-        hackathon.getMentori().forEach(mentore -> {
-            if(!mentore.getUtente().getIdUtente().equals(idMentore))
-                throw new IllegalArgumentException("Errore, non sei un mentore");
-        });
+        Mentore mentore = null;
+        for (Mentore m : hackathon.getMentori()) {
+            if (m.getUtente() != null && m.getUtente().getIdUtente().equals(idMentore)) {
+                mentore = m;
+                break;
+            }
+        }
+        if (mentore == null) {
+            throw new IllegalArgumentException("Errore, mentore non assegnato all'hackathon");
+        }
 
         return richiestaSupportoRepository.cercaRichiesteInAttesa(idHackathon);
     }
 
-    //TODO Aggiungere @Transactional
+    @Transactional
     public String proponiCall(Long idRichiesta, Long idMentore, ProponiCallRequest request){
         RichiestaSupporto richiesta = richiestaSupportoRepository.cercaRichiesta(idRichiesta);
         if(richiesta == null) throw new NullPointerException("Errore, richiesta non trovata");

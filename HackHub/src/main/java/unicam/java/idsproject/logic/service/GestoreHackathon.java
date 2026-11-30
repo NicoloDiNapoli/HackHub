@@ -1,28 +1,26 @@
 package unicam.java.idsproject.logic.service;
 
-import lombok.Data;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import unicam.java.idsproject.controller.DTO.request.CreaHackathonRequest;
 import unicam.java.idsproject.controller.DTO.request.InviaSegnalazioneRequest;
 import unicam.java.idsproject.designPattern.adapter.PagamentoService;
 import unicam.java.idsproject.designPattern.builder.HackathonBuilder;
-import unicam.java.idsproject.model.entita.Hackathon;
-import unicam.java.idsproject.model.entita.Registrazione;
-import unicam.java.idsproject.model.entita.UtenteRegistrato;
+import unicam.java.idsproject.model.entita.*;
 import unicam.java.idsproject.model.enumerazione.StatoHackathon;
-import unicam.java.idsproject.model.repository.HackathonRepository;
-import unicam.java.idsproject.model.repository.RegistrazioneRepository;
-import unicam.java.idsproject.model.repository.TeamRepository;
-import unicam.java.idsproject.model.repository.UtenteRegistratoRepository;
+import unicam.java.idsproject.model.repository.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Objects;
 
-@Data
+
+@Service
 public class GestoreHackathon {
     private UtenteRegistratoRepository utenteRegistratoRepository;
     private HackathonRepository hackathonRepository;
     private TeamRepository teamRepository;
     private RegistrazioneRepository registrazioneRepository;
+    private SegnalazioneRepository segnalazioneRepository;
     private PagamentoService pagamentoService;
 
 
@@ -81,7 +79,7 @@ public class GestoreHackathon {
         return "Vincitore proclamato con successo";
     }
 
-    //TODO rendere @Transactional dopo aver portato il progetto su springboot
+    @Transactional
     public String emettiPremio(Long idOrganizzatore, Long idHackathon){
         Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
         if(hackathon == null)
@@ -153,15 +151,104 @@ public class GestoreHackathon {
         return true;
     }
 
-    private List<Hackathon> visualizzaHackathon(){
+    public List<Hackathon> visualizzaHackathon(){
         return hackathonRepository.findAll();
     }
 
-    private String inviaSegnalazione(Long idMentore, Long idHackathon, InviaSegnalazioneRequest request){
+    public List<SegnalazioneViolazione> visualizzaSegnalazioni(Long idOrganizzatore, Long idHackathon) {
+        Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
+        if(hackathon == null)
+            throw new IllegalArgumentException("Errore hackathon non trovato");
+        if (hackathon.getOrganizzatore() == null
+                || !hackathon.getOrganizzatore().getUtente().getIdUtente().equals(idOrganizzatore)) {
+            throw new IllegalArgumentException("L'utente non è l'organizzatore dell'hackathon");
+        }
+        return segnalazioneRepository.cercaSegnalazioniByHackathonId(idHackathon);
+    }
 
+    public String inviaSegnalazione(Long idMentore, Long idHackathon, InviaSegnalazioneRequest request){
 
+        if(request.getDescrizione() == null || request.getDescrizione().isBlank())
+            throw new IllegalArgumentException("Errore, la descrizione non può essere vuota");
 
-        return "Team non registrato all'hackathon";
+        Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
+        if(hackathon == null)
+            throw new IllegalArgumentException("Errore hackathon non trovato");
+        if(hackathon.getStato() != StatoHackathon.IN_CORSO)
+            throw new IllegalArgumentException("Errore hackathon non in corso");
+
+        Mentore mentore = null;
+        for (Mentore m : hackathon.getMentori()) {
+            if (m.getUtente() != null && m.getUtente().getIdUtente().equals(idMentore)) {
+                mentore = m;
+                break;
+            }
+        }
+        if (mentore == null) {
+            throw new IllegalArgumentException("Errore, mentore non assegnato all'hackathon");
+        }
+
+        for (Registrazione registrazione : hackathon.getRegistrazioni()) {
+            if (registrazione.getTeam() != null && registrazione.getTeam().getNome().equals(request.getNomeTeam())) {
+                SegnalazioneViolazione segnalazione = new SegnalazioneViolazione();
+                segnalazione.setDescrizione(request.getDescrizione());
+                segnalazione.setDataInvio(LocalDateTime.now());
+                segnalazione.setRegistrazione(registrazione);
+                segnalazione.setMentore(mentore);
+                segnalazioneRepository.save(segnalazione);
+                return "Segnalazione inviata con successo";
+            }
+        }
+
+        return "registrazione non trovata";
+
+    }
+
+    public String aggiungiMentore(Long idOrganizzatore, Long idHackathon, String nomeUtente){
+        Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
+        if (hackathon == null) {
+            throw new IllegalArgumentException("Errore, hackathon non trovato");
+        }
+        if (!hackathon.getOrganizzatore().getUtente().getIdUtente().equals(idOrganizzatore)) {
+            throw new IllegalArgumentException("Errore, non sei l'organizzatore");
+        }
+        if (hackathon.getStato() == StatoHackathon.CONCLUSO) {
+            throw new IllegalArgumentException("Errore, hackathon concluso");
+        }
+
+        UtenteRegistrato utente = utenteRegistratoRepository.cercaUtenteByNome(nomeUtente);
+        if (utente == null) {
+            throw new IllegalArgumentException("Errore, utente non trovato");
+        }
+
+        Mentore mentore = new Mentore(utente, hackathon);
+        hackathon.getMentori().add(mentore);
+        hackathonRepository.save(hackathon);
+
+        return "Mentore aggiunto con successo";
+    }
+
+    public void aggiornaStatoHackathon(LocalDateTime dataAttuale){
+        List<Hackathon> hackathons = hackathonRepository.cercaHackathonNonConclusi();
+
+        for (Hackathon hackathon : hackathons) {
+            if (dataAttuale.isAfter(hackathon.getDataInizio())
+                    && dataAttuale.isBefore(hackathon.getDataFine())) {
+                if (hackathon.getStato() != StatoHackathon.IN_CORSO) {
+                    hackathon.setStato(StatoHackathon.IN_CORSO);
+                }
+            } else if (dataAttuale.isAfter(hackathon.getScadenzaIscrizioni())
+                    && dataAttuale.isBefore(hackathon.getDataInizio())) {
+                if (hackathon.getStato() != StatoHackathon.IN_ATTESA) {
+                    hackathon.setStato(StatoHackathon.IN_ATTESA);
+                }
+            } else if (dataAttuale.isAfter(hackathon.getDataFine())) {
+                if (hackathon.getStato() != StatoHackathon.IN_VALUTAZIONE) {
+                    hackathon.setStato(StatoHackathon.IN_VALUTAZIONE);
+                }
+            }
+        }
+        hackathonRepository.saveAll(hackathons);
     }
 }
 

@@ -1,21 +1,19 @@
 package unicam.java.idsproject.logic.service;
 
-import lombok.Data;
+
+import org.springframework.stereotype.Service;
 import unicam.java.idsproject.controller.DTO.request.InviaSottomissioneRequest;
 import unicam.java.idsproject.model.enumerazione.StatoHackathon;
 import unicam.java.idsproject.model.repository.HackathonRepository;
 import unicam.java.idsproject.model.repository.RegistrazioneRepository;
 import unicam.java.idsproject.model.repository.SottomissioneRepository;
-import unicam.java.idsproject.model.repository.TeamRepository;
 import unicam.java.idsproject.model.entita.Hackathon;
 import unicam.java.idsproject.model.entita.Registrazione;
 import unicam.java.idsproject.model.entita.Sottomissione;
-
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-@Data
+@Service
 public class GestoreSottomissione {
 
     private HackathonRepository hackathonRepository;
@@ -57,8 +55,8 @@ public class GestoreSottomissione {
     }
 
 
-    public List<Sottomissione> visualizzaSottomissioni(Long idUtenteRegistrato){
-        List<Hackathon> hackathonList = hackathonRepository.cercaHackathonByIdUtenteStaff(idUtenteRegistrato);
+    public List<Sottomissione> visualizzaSottomissioni(Long idUtente){
+        List<Hackathon> hackathonList = hackathonRepository.cercaHackathonByIdUtenteStaff(idUtente);
         if(hackathonList.isEmpty())
             throw new NullPointerException("Errore, nessun hackathon trovato");
 

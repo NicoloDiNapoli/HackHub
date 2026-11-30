@@ -1,12 +1,15 @@
 package unicam.java.idsproject.logic.service;
 
-import lombok.Data;
+
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 import unicam.java.idsproject.controller.DTO.request.AccessoRequest;
 import unicam.java.idsproject.controller.DTO.request.RegistrazioneRequest;
 import unicam.java.idsproject.model.entita.UtenteRegistrato;
 import unicam.java.idsproject.model.repository.UtenteRegistratoRepository;
 
-@Data
+@Service
 public class GestoreUtente {
 
     private UtenteRegistratoRepository utenteRegistratoRepository;
@@ -19,36 +22,40 @@ public class GestoreUtente {
         if (utente == null){
             throw new IllegalArgumentException("Errore, utente non trovato");
         }else{
-            //TODO gestire password encoded quando portiamo il prgetto su spring usando la libreria security di spring
-            /* vedi esempio sotto:
+
             PasswordEncoder encoder = new BCryptPasswordEncoder();
-            String hash = encoder.encode("miaPassword");
-            boolean ok = encoder.matches("miaPassword", hash);
-            * */
-            if(!request.getPassword().equals(utente.getPassword()))
+            if (!encoder.matches(request.getPassword(), utente.getPassword())) {
                 throw new IllegalArgumentException("Errore, utente o password errati");
+            }
+
             else return "Accesso effettuato con successo";
         }
     }
 
-    public String registrati(RegistrazioneRequest request){
-        if(request.getEmail() == null || request.getEmail().isBlank())
+    public String registrati(RegistrazioneRequest request) {
+        if (request.getEmail() == null || request.getEmail().isBlank())
             throw new IllegalArgumentException("Errore, email non valida");
 
-        if(request.getPassword() == null || request.getPassword().isBlank())
+        if (request.getPassword() == null || request.getPassword().isBlank())
             throw new IllegalArgumentException("Errore, password non valida");
 
         UtenteRegistrato utente = utenteRegistratoRepository.cercaUtenteByNome(request.getNomeUtente());
-        if(utente != null)
-            throw new IllegalArgumentException("Errore nome utente Già in uso");
+        if (utente != null)
+            throw new IllegalArgumentException("Errore nome utente già in uso");
 
         utente = utenteRegistratoRepository.cercaUtenteByEmail(request.getEmail());
-        if(utente != null)
+        if (utente != null)
             throw new IllegalArgumentException("Errore email già in uso");
 
-        //TODO gestire password encoded quando portiamo il prgetto su spring usando la libreria security di spring
-        String password = request.getPassword();
-        utente = new UtenteRegistrato(request.getNomeUtente(), request.getNome(), request.getCognome(), request.getEmail(), password);
+        PasswordEncoder encoder = new BCryptPasswordEncoder();
+        String passwordCodificata = encoder.encode(request.getPassword());
+        utente = new UtenteRegistrato(
+                request.getNomeUtente(),
+                request.getNome(),
+                request.getCognome(),
+                request.getEmail(),
+                passwordCodificata
+        );
         utenteRegistratoRepository.save(utente);
         return "Utente creato";
     }

@@ -12,10 +12,10 @@ public interface UtenteRegistratoRepository extends JpaRepository<UtenteRegistra
         return findById(idUtente).orElse(null);
     }
 
-    UtenteRegistrato findFirstByNome(String nome);
+    UtenteRegistrato findFirstByNomeUtente(String nomeUtente);
 
     default UtenteRegistrato cercaUtenteByNome(String nomeUtente) {
-        return findFirstByNome(nomeUtente);
+        return findFirstByNomeUtente(nomeUtente);
     }
 
     List<UtenteRegistrato> findAllByNomeIn(List<String> nomi);

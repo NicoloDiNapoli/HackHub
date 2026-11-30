@@ -1,10 +1,9 @@
 package unicam.java.idsproject.logic.service;
 
-import lombok.Data;
+import org.springframework.stereotype.Service;
 import unicam.java.idsproject.model.repository.HackathonRepository;
 import unicam.java.idsproject.model.repository.RegistrazioneRepository;
 import unicam.java.idsproject.model.repository.TeamRepository;
-import unicam.java.idsproject.model.repository.UtenteRegistratoRepository;
 import unicam.java.idsproject.model.entita.Hackathon;
 import unicam.java.idsproject.model.entita.Registrazione;
 import unicam.java.idsproject.model.enumerazione.StatoHackathon;
@@ -12,7 +11,7 @@ import unicam.java.idsproject.model.entita.Team;
 
 import java.time.LocalDateTime;
 
-@Data
+@Service
 public class GestoreRegistrazione {
 
     private TeamRepository teamRepository;

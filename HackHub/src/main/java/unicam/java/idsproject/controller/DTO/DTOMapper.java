@@ -1,9 +1,6 @@
 package unicam.java.idsproject.controller.DTO;
 
-import unicam.java.idsproject.model.entita.Call;
-import unicam.java.idsproject.model.entita.Invito;
-import unicam.java.idsproject.model.entita.RichiestaSupporto;
-import unicam.java.idsproject.model.entita.Sottomissione;
+import unicam.java.idsproject.model.entita.*;
 
 public class DTOMapper {
 
@@ -42,5 +39,26 @@ public class DTOMapper {
         sottomissioneDTO.setVoto(sottomissione.getValutazione().getVoto());
         sottomissioneDTO.setGiudizio(sottomissione.getValutazione().getGiudizio());
         return sottomissioneDTO;
+    }
+
+    public SegnalazioneDTO toSegnalazioneDTO(SegnalazioneViolazione segnalazioneViolazione) {
+        SegnalazioneDTO segnalazioneDTO = new SegnalazioneDTO();
+        segnalazioneDTO.setIdSegnalazione(segnalazioneViolazione.getIdSegnalazione());
+        segnalazioneDTO.setDescrizione(segnalazioneViolazione.getDescrizione());
+        segnalazioneDTO.setDataInvio(segnalazioneViolazione.getDataInvio());
+        segnalazioneDTO.setNomeTeam(segnalazioneViolazione.getRegistrazione().getTeam().getNome());
+        return segnalazioneDTO;
+    }
+
+    public HackathonDTO toHackathonDTO(Hackathon hackathon) {
+        HackathonDTO hackathonDTO = new HackathonDTO();
+        hackathonDTO.setIdHackathon(hackathon.getIdHackathon());
+        hackathonDTO.setNome(hackathon.getNome());
+        hackathonDTO.setLuogo(hackathon.getLuogo());
+        hackathonDTO.setRegolamento(hackathon.getRegolamento());
+        hackathonDTO.setScadenzaIscrizioni(hackathon.getScadenzaIscrizioni());
+        hackathonDTO.setScadenzaIscrizioni(hackathon.getDataInizio());
+        hackathonDTO.setScadenzaIscrizioni(hackathon.getDataFine());
+        return hackathonDTO;
     }
 }

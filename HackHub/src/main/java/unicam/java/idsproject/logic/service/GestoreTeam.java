@@ -1,21 +1,20 @@
 package unicam.java.idsproject.logic.service;
 
-import lombok.Data;
+
+import org.springframework.stereotype.Service;
 import unicam.java.idsproject.controller.DTO.request.CreaTeamRequest;
 import unicam.java.idsproject.model.repository.TeamRepository;
 import unicam.java.idsproject.model.repository.UtenteRegistratoRepository;
-import unicam.java.idsproject.model.entita.Invito;
 import unicam.java.idsproject.model.entita.Team;
 import unicam.java.idsproject.model.entita.UtenteRegistrato;
-
 import java.util.List;
 
-@Data
+@Service
 public class GestoreTeam {
 
-    private final UtenteRegistratoRepository utenteRegistratoRepository;
-    private final TeamRepository teamRepository;
-    private final GestoreInvito gestoreInvito;
+    private UtenteRegistratoRepository utenteRegistratoRepository;
+    private TeamRepository teamRepository;
+    private GestoreInvito gestoreInvito;
 
     public String creaTeam(Long idCreatore, CreaTeamRequest request) {
         Team team = teamRepository.cercaTeamByNome(request.getNomeTeam());
