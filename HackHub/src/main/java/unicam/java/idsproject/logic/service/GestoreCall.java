@@ -1,5 +1,6 @@
 package unicam.java.idsproject.logic.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import unicam.java.idsproject.controller.DTO.request.InviaRichiestSupportoRequest;
@@ -15,11 +16,17 @@ import java.util.List;
 
 @Service
 public class GestoreCall {
+    @Autowired
     private CallRepository callRepository;
+    @Autowired
     private RichiestaSupportoRepository richiestaSupportoRepository;
+    @Autowired
     private HackathonRepository hackathonRepository;
+    @Autowired
     private UtenteRegistratoRepository utenteRegistratoRepository;
+    @Autowired
     private RegistrazioneRepository registrazioneRepository;
+    @Autowired
     private CalendarService calendarService;
 
     public String gestisciCall(Long idCall, Long idUtente, boolean scelta){

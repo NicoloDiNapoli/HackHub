@@ -1,5 +1,6 @@
 package unicam.java.idsproject.logic.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import unicam.java.idsproject.controller.DTO.request.CreaHackathonRequest;
@@ -16,11 +17,17 @@ import java.util.List;
 
 @Service
 public class GestoreHackathon {
+    @Autowired
     private UtenteRegistratoRepository utenteRegistratoRepository;
+    @Autowired
     private HackathonRepository hackathonRepository;
+    @Autowired
     private TeamRepository teamRepository;
+    @Autowired
     private RegistrazioneRepository registrazioneRepository;
+    @Autowired
     private SegnalazioneRepository segnalazioneRepository;
+    @Autowired
     private PagamentoService pagamentoService;
 
 
@@ -34,7 +41,7 @@ public class GestoreHackathon {
         UtenteRegistrato utenteGiudice = utenteRegistratoRepository.cercaUtenteByNome(request.getNomeGiudice());
         if(utenteGiudice == null) throw new IllegalArgumentException("Errore, giudice non trovato");
 
-        List<UtenteRegistrato> utentiMentore = utenteRegistratoRepository.cercaUtentiByNome(request.getNomiMentori());
+        List<UtenteRegistrato> utentiMentore = utenteRegistratoRepository.cercaUtentiByNomeUtente(request.getNomiMentori());
         if(utentiMentore.isEmpty()) throw new IllegalArgumentException("Errore, mentori non presenti");
 
         Hackathon hackathon = new HackathonBuilder()
@@ -94,7 +101,7 @@ public class GestoreHackathon {
         if(hackathon.getStato() != StatoHackathon.CONCLUSO)
             throw new IllegalArgumentException("Errore, hackathon non concluso");
 
-        if(pagamentoService.emettiPagamento(hackathon.getPremio(), hackathon.getVincitore()))
+        if(!pagamentoService.emettiPagamento(hackathon.getPremio(), hackathon.getVincitore()))
             throw new RuntimeException("Errore pagamento non riuscito");
 
         hackathon.setPremioErogato(true);

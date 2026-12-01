@@ -1,6 +1,7 @@
 package unicam.java.idsproject.logic.service;
 
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import unicam.java.idsproject.controller.DTO.request.CreaTeamRequest;
 import unicam.java.idsproject.model.repository.TeamRepository;
@@ -11,10 +12,13 @@ import java.util.List;
 
 @Service
 public class GestoreTeam {
-
+    @Autowired
     private UtenteRegistratoRepository utenteRegistratoRepository;
+    @Autowired
     private TeamRepository teamRepository;
+    @Autowired
     private GestoreInvito gestoreInvito;
+
 
     public String creaTeam(Long idCreatore, CreaTeamRequest request) {
         Team team = teamRepository.cercaTeamByNome(request.getNomeTeam());
@@ -25,9 +29,13 @@ public class GestoreTeam {
         if(creatore.getTeam() != null)
             throw new IllegalArgumentException("Errore, utente ha già un team");
 
-        List<UtenteRegistrato> invitati = utenteRegistratoRepository.cercaUtentiByNome(request.getNomiUtenti());
+        if(request.getCoordinatePagamento() == null || request.getCoordinatePagamento().isBlank())
+            throw new IllegalArgumentException("Errore, coordinate pagamento vuote");
+
+        List<UtenteRegistrato> invitati = utenteRegistratoRepository.cercaUtentiByNomeUtente(request.getNomiUtenti());
 
         team = new Team(request.getNomeTeam());
+        team.setCoordinatePagamento(request.getCoordinatePagamento());
         teamRepository.save(team);
 
         creatore.setTeam(team);

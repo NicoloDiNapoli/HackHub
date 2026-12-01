@@ -1,6 +1,7 @@
 package unicam.java.idsproject.logic.service;
 
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -12,6 +13,7 @@ import unicam.java.idsproject.model.repository.UtenteRegistratoRepository;
 @Service
 public class GestoreUtente {
 
+    @Autowired
     private UtenteRegistratoRepository utenteRegistratoRepository;
 
     public String accedi(AccessoRequest request) {

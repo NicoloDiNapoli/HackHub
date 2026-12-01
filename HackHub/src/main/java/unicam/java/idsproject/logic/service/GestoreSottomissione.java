@@ -1,6 +1,7 @@
 package unicam.java.idsproject.logic.service;
 
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import unicam.java.idsproject.controller.DTO.request.InviaSottomissioneRequest;
 import unicam.java.idsproject.model.enumerazione.StatoHackathon;
@@ -15,9 +16,11 @@ import java.util.List;
 
 @Service
 public class GestoreSottomissione {
-
+    @Autowired
     private HackathonRepository hackathonRepository;
+    @Autowired
     private RegistrazioneRepository registrazioneRepository;
+    @Autowired
     private SottomissioneRepository sottomissioneRepository;
 
     public String inviaSottomissione(Long idTeam, Long idHackathon, InviaSottomissioneRequest request){

@@ -1,0 +1,15 @@
+2026-12-01 16:53:41.427318+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "DELETE [*]* FROM TEAM"; expected "identifier"; SQL statement:
+DELETE * FROM TEAM [42001-232]
+2026-12-01 16:54:10.125845+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "ID" not found; SQL statement:
+DELETE id = 52 FROM TEAM [42102-232]
+2026-12-01 17:02:34.405200+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "SELECT * FROM UTENTE_REGISTRATO [*]AND TEAM"; SQL statement:
+SELECT * FROM UTENTE_REGISTRATO AND TEAM [42000-232]
+2026-12-01 17:03:07.913357+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "SELECT * [*]TEAM"; SQL statement:
+SELECT * TEAM [42000-232]
+2026-12-01 17:04:29.593490+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "[*]UTENTE_REGISTRATO"; expected "UPDATE"; SQL statement:
+UTENTE_REGISTRATO [42001-232]

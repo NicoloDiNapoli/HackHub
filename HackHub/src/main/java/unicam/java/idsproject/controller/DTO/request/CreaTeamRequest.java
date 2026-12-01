@@ -10,4 +10,5 @@ import java.util.List;
 public class CreaTeamRequest {
     private String nomeTeam;
     private List<String> nomiUtenti;
+    private String coordinatePagamento;
 }

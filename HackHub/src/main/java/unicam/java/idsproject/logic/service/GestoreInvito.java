@@ -1,5 +1,6 @@
 package unicam.java.idsproject.logic.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import unicam.java.idsproject.model.repository.InvitoRepository;
 import unicam.java.idsproject.model.repository.TeamRepository;
@@ -12,14 +13,16 @@ import java.util.List;
 
 @Service
 public class GestoreInvito {
+    @Autowired
     private UtenteRegistratoRepository utenteRegistratoRepository;
+    @Autowired
     private InvitoRepository invitoRepository;
+    @Autowired
     private TeamRepository teamRepository;
 
     public List<Invito> visualizzaInviti(Long idUtenteRegistrato){
         return invitoRepository.cercaInviti(idUtenteRegistrato);
     }
-
 
     public String gestisciInvito(Long idInvito, Long idUtenteRegistrato, boolean scelta){
         Invito invito = invitoRepository.cercaInvito(idInvito);
@@ -39,10 +42,12 @@ public class GestoreInvito {
         if(utente.getTeam() != null)
             throw new IllegalArgumentException("Errore, l'utente appartiene ad un team");
 
+//        utente.setTeam(invito.getTeam());
+//        utenteRegistratoRepository.save(utente);
+//        invitoRepository.delete(invito);
+        utente.getInviti().remove(invito);
         utente.setTeam(invito.getTeam());
         utenteRegistratoRepository.save(utente);
-        invitoRepository.delete(invito);
-
         return "Invito accettato";
     }
 

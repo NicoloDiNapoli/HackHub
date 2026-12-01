@@ -2,6 +2,7 @@ package unicam.java.idsproject.logic.service;
 
 
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import unicam.java.idsproject.controller.DTO.request.ValutaSottomissioneRequest;
 import unicam.java.idsproject.model.repository.HackathonRepository;
@@ -13,8 +14,9 @@ import unicam.java.idsproject.model.entita.Valutazione;
 
 @Service
 public class GestoreValutazione {
-
+    @Autowired
     private SottomissioneRepository sottomissioneRepository;
+    @Autowired
     private HackathonRepository hackathonRepository;
 
 

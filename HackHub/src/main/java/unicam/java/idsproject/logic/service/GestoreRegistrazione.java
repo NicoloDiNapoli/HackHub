@@ -1,5 +1,6 @@
 package unicam.java.idsproject.logic.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import unicam.java.idsproject.model.repository.HackathonRepository;
 import unicam.java.idsproject.model.repository.RegistrazioneRepository;
@@ -13,9 +14,11 @@ import java.time.LocalDateTime;
 
 @Service
 public class GestoreRegistrazione {
-
+    @Autowired
     private TeamRepository teamRepository;
+    @Autowired
     private HackathonRepository hackathonRepository;
+    @Autowired
     private RegistrazioneRepository registrazioneRepository;
 
 

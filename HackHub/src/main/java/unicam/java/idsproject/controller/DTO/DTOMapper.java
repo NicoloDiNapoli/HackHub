@@ -1,7 +1,9 @@
 package unicam.java.idsproject.controller.DTO;
 
+import org.springframework.stereotype.Component;
 import unicam.java.idsproject.model.entita.*;
 
+@Component
 public class DTOMapper {
 
     public InvitoDTO toInvitoDTO(Invito invito) {
@@ -57,8 +59,8 @@ public class DTOMapper {
         hackathonDTO.setLuogo(hackathon.getLuogo());
         hackathonDTO.setRegolamento(hackathon.getRegolamento());
         hackathonDTO.setScadenzaIscrizioni(hackathon.getScadenzaIscrizioni());
-        hackathonDTO.setScadenzaIscrizioni(hackathon.getDataInizio());
-        hackathonDTO.setScadenzaIscrizioni(hackathon.getDataFine());
+        hackathonDTO.setDataInizio(hackathon.getDataInizio());
+        hackathonDTO.setDataFine(hackathon.getDataFine());
         return hackathonDTO;
     }
 }

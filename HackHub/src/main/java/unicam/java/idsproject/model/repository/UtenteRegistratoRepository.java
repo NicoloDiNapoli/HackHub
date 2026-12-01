@@ -18,13 +18,14 @@ public interface UtenteRegistratoRepository extends JpaRepository<UtenteRegistra
         return findFirstByNomeUtente(nomeUtente);
     }
 
-    List<UtenteRegistrato> findAllByNomeIn(List<String> nomi);
+    //List<UtenteRegistrato> findAllByNomeIn(List<String> nomi);
+    List<UtenteRegistrato> findAllByNomeUtenteIn(List<String> nomi);
 
-    default List<UtenteRegistrato> cercaUtentiByNome(List<String> nomiUtente) {
+    default List<UtenteRegistrato> cercaUtentiByNomeUtente(List<String> nomiUtente) {
         if (nomiUtente == null || nomiUtente.isEmpty()) {
             return new ArrayList<>();
         }
-        return findAllByNomeIn(nomiUtente);
+        return findAllByNomeUtenteIn(nomiUtente);
     }
 
      UtenteRegistrato findFirstByEmail(String email);
