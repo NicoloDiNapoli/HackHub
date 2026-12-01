@@ -18,6 +18,9 @@ public class Team {
     @Column(unique = true)
     private String nome;
 
+    @Column(nullable = false)
+    private String coordinatePagamento;
+
     @OneToMany(mappedBy = "team")
     private List<UtenteRegistrato> membri = new ArrayList<>();
 
