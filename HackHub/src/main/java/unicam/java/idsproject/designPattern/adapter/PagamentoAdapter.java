@@ -76,20 +76,17 @@ public class PagamentoAdapter implements PagamentoService {
 
     // prendo il token di accesso per l'API PayPal
     private String ottieniToken() {
-        String base64 = Base64.getEncoder()
-                .encodeToString((clientId + ":" + clientSecret).getBytes(StandardCharsets.UTF_8));
-        MultiValueMap<String, String> form = new LinkedMultiValueMap<>();
-        form.add("grant_type", "client_credentials");
-
         return restClient.post()
                 .uri("/v1/oauth2/token")
-                .header(HttpHeaders.AUTHORIZATION, "Basic " + base64)
+                .headers(h -> h.setBasicAuth(clientId, clientSecret))
                 .contentType(MediaType.APPLICATION_FORM_URLENCODED)
-                .body(form)
+                .body("grant_type=client_credentials")
                 .retrieve()
                 .body(RispostaToken.class)
                 .accessToken();
     }
+
+
 
     record RichiestaPayout(
             @JsonProperty("sender_batch_header") Intestazione intestazione,

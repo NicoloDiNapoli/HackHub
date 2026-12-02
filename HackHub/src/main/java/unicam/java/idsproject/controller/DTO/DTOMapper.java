@@ -38,8 +38,10 @@ public class DTOMapper {
         sottomissioneDTO.setNomeTeam(sottomissione.getRegistrazione().getTeam().getNome());
         sottomissioneDTO.setTitolo(sottomissione.getTitolo());
         sottomissioneDTO.setFile(sottomissione.getFile());
-        sottomissioneDTO.setVoto(sottomissione.getValutazione().getVoto());
-        sottomissioneDTO.setGiudizio(sottomissione.getValutazione().getGiudizio());
+        if (sottomissione.getValutazione() != null) {
+            sottomissioneDTO.setVoto(sottomissione.getValutazione().getVoto());
+            sottomissioneDTO.setGiudizio(sottomissione.getValutazione().getGiudizio());
+        }
         return sottomissioneDTO;
     }
 

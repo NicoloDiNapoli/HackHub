@@ -40,7 +40,7 @@ public class GestoreRegistrazione {
         Registrazione registrazione = new Registrazione(LocalDateTime.now(), team, hackathon);
         registrazioneRepository.save(registrazione);
 
-        return "Team iscritto cobn successo";
+        return "Team iscritto con successo";
     }
 
 }

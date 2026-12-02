@@ -1,6 +1,7 @@
 package unicam.java.idsproject.controller;
 
 import lombok.AllArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -16,9 +17,9 @@ import unicam.java.idsproject.logic.service.GestoreUtente;
 @Validated
 @RestController
 @RequestMapping("/api/utenti")
-@AllArgsConstructor
 public class UtenteController {
-    private final GestoreUtente gestoreUtente;
+    @Autowired
+    private GestoreUtente gestoreUtente;
 
     @PostMapping("/accesso")
     public ResponseEntity<String> accedi(@Validated @RequestBody AccessoRequest request ){

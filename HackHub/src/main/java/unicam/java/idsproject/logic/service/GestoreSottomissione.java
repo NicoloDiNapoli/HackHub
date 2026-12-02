@@ -41,6 +41,7 @@ public class GestoreSottomissione {
 
         if(registrazione.getSottomissione() == null){
             Sottomissione sottomissione = new Sottomissione(request.getFile(), request.getTitolo());
+            sottomissione.setRegistrazione(registrazione);
             sottomissioneRepository.save(sottomissione);
 
             registrazione.setSottomissione(sottomissione);

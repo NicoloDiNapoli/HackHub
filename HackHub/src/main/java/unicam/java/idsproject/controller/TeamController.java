@@ -13,12 +13,11 @@ import unicam.java.idsproject.logic.service.GestoreTeam;
 @Validated
 @RestController
 @RequestMapping("/api/team")
-@AllArgsConstructor
 public class TeamController {
     @Autowired
-    private final GestoreTeam gestoreTeam;
+    private GestoreTeam gestoreTeam;
     @Autowired
-    private final GestoreRegistrazione gestoreRegistrazione;
+    private GestoreRegistrazione gestoreRegistrazione;
 
     // POST /api/team?idCreatore=1
     @PostMapping

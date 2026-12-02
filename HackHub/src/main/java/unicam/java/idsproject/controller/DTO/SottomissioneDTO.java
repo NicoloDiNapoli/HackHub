@@ -11,6 +11,6 @@ public class SottomissioneDTO {
     private String nomeTeam;
     private String titolo;
     private String file;
-    private double voto;
+    private Double voto;
     private String giudizio;
 }

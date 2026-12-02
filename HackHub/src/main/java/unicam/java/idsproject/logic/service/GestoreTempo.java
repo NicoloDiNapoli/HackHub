@@ -15,7 +15,7 @@ public class GestoreTempo {
     private GestoreHackathon gestoreHackathon;
 
     @Transactional
-    @Scheduled(fixedRate = 60000) // ogni 60 secondi
+    @Scheduled(fixedRate = 20000) // ogni 60 secondi
     public void aggiornaStatoHackathon(){
         dataAttuale = LocalDateTime.now();
         gestoreHackathon.aggiornaStatoHackathon(dataAttuale);
