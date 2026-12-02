@@ -19,22 +19,19 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Classe che implementa l'interfaccia CalendarService usando Google Calendar API.
  */
 public class CalendarAdapter implements CalendarService {
 
-    private static final String TITOLO_EVENTO = "Call di supporto mentore";
+    private static final String TITOLO_EVENTO = "Call di supporto mentore con ";
 
     private final String percorsoCredenziali;
     private final String calendarId;
     private final ZoneId fusoOrario;
     private final long durataSlotMinuti;
-    private final Map<LocalDateTime, String> eventiPrenotati = new ConcurrentHashMap<>();
     private Calendar client;
 
     public CalendarAdapter(String percorsoCredenziali, String calendarId, String fusoOrario, long durataSlotMinuti) {
@@ -45,67 +42,51 @@ public class CalendarAdapter implements CalendarService {
     }
 
     @Override
-    public boolean verificaDisponibilita(LocalDateTime data) {
-        try {
-            Events eventi = getClient().events().list(calendarId)
-                    .setTimeMin(aDateTime(data))
-                    .setTimeMax(aDateTime(data.plusMinutes(durataSlotMinuti)))
-                    .setSingleEvents(true)
-                    .execute();
-            return eventi.getItems() == null || eventi.getItems().isEmpty();
-        } catch (Exception e) {
-            throw new IllegalStateException("Errore nella verifica della disponibilità", e);
-        }
-    }
-
-    @Override
-    public String prenotaSlot(LocalDateTime data) {
-        // link per la call tramite Jitsi dove il mentore (moderatore) lo apre e fa login per avviare la call
+    public String prenotaSlot(String nomeMentore, LocalDateTime data) {
+        // link Jitsi: il mentore (moderatore) lo apre e fa login per avviare la call
         String linkCall = "https://meet.jit.si/HackHub-" + UUID.randomUUID();
 
         Event evento = new Event()
-                .setSummary(TITOLO_EVENTO)
+                .setSummary(TITOLO_EVENTO + nomeMentore)
                 .setDescription("Link della call: " + linkCall)
                 .setStart(aEventDateTime(data))
                 .setEnd(aEventDateTime(data.plusMinutes(durataSlotMinuti)));
         try {
             Event creato = getClient().events().insert(calendarId, evento).execute();
-            eventiPrenotati.put(data, creato.getId());
-            // ritorno il link di calendar con titolo, data, ora e link nella descrizione
+            // pagina dell'evento con data, ora e link nella descrizione
             return creato.getHtmlLink();
-        } catch (Exception e) {
+        } catch (IOException e) {
             throw new IllegalStateException("Errore nella prenotazione dello slot", e);
         }
     }
 
     @Override
-    public void liberaSlot(LocalDateTime data) {
+    public void liberaSlot(String nomeMentore, LocalDateTime data) {
         try {
-            String idEvento = eventiPrenotati.remove(data);
-            if (idEvento != null) {
-                getClient().events().delete(calendarId, idEvento).execute();
-                return;
-            }
-            // ricerca eventi con lo stesso titolo e data
+            // eventi del calendario in quella fascia oraria
             Events eventi = getClient().events().list(calendarId)
                     .setTimeMin(aDateTime(data))
                     .setTimeMax(aDateTime(data.plusMinutes(durataSlotMinuti)))
                     .setSingleEvents(true)
                     .execute();
             if (eventi.getItems() == null) return;
+
+            // cancello solo la call del mentore
+            String titolo = TITOLO_EVENTO + nomeMentore;
             for (Event e : eventi.getItems()) {
-                if (TITOLO_EVENTO.equals(e.getSummary())) {
+                if (titolo.equals(e.getSummary())) {
                     getClient().events().delete(calendarId, e.getId()).execute();
                 }
             }
-        } catch (Exception e) {
+        } catch (IOException e) {
             throw new IllegalStateException("Errore nella liberazione dello slot", e);
         }
     }
 
     /**
      * Inizializza il client di Google Calendar la prima volta che serve
-     * e lo riutilizza nelle chiamate successive
+     * e lo riutilizza nelle chiamate successive.
+     *
      * @return client di Google Calendar
      */
     private synchronized Calendar getClient() {

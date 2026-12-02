@@ -2,6 +2,7 @@ package unicam.java.idsproject.designPattern.adapter;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.util.LinkedMultiValueMap;
@@ -20,9 +21,10 @@ import java.util.UUID;
  * Classe adapter per gestire i pagamenti.
  * Implementata per ora solamente con PayPal.
  */
+@Slf4j
 public class PagamentoAdapter implements PagamentoService {
 
-    // URL base dell'API PayPal'
+    // URL base dell'API PayPal (sandbox)
     private static final String BASE_URL = "https://api-m.sandbox.paypal.com";
 
     private final RestClient restClient = RestClient.builder().baseUrl(BASE_URL).build();
@@ -36,28 +38,25 @@ public class PagamentoAdapter implements PagamentoService {
         this.valuta = valuta;
     }
 
-
     @Override
     public boolean emettiPagamento(double premio, Registrazione vincitore) {
         if (premio <= 0 || vincitore == null || vincitore.getTeam() == null)
             return false;
 
-        // se le coordinate di pagamento sono una mail, allora emetto il pagamento con PayPal
-        if(vincitore.getTeam().getCoordinatePagamento().contains("@"))
-            return emettiPremioPayPal(premio, vincitore.getTeam().getCoordinatePagamento());
+        // se le coordinate di pagamento sono una mail, emetto il pagamento con PayPal
+        String coordinate = vincitore.getTeam().getCoordinatePagamento();
+        if (coordinate.contains("@"))
+            return emettiPremioPayPal(premio, coordinate);
 
-        // possibile integrazione con un altro sistema di pagamento, es Iban, non implementato
+        // possibile integrazione con un altro sistema di pagamento (es. IBAN), non implementato
         return false;
     }
 
     private boolean emettiPremioPayPal(double premio, String emailDestinatario) {
-        if (emailDestinatario == null || emailDestinatario.isBlank())
-            return false;
-
         RichiestaPayout richiesta = new RichiestaPayout(
                 new Intestazione(UUID.randomUUID().toString(), "Premio HackHub"),
                 List.of(new VocePayout("EMAIL", emailDestinatario,
-                        // converto il double in String con arrotondamento a 2 cifre con . per valuta USD
+                        // converto il double in String con 2 decimali e il punto come separatore
                         new Importo(String.format(Locale.US, "%.2f", premio), valuta),
                         "Premio HackHub")));
         try {
@@ -70,11 +69,12 @@ public class PagamentoAdapter implements PagamentoService {
                     .toBodilessEntity();
             return true;
         } catch (RestClientException e) {
+            log.error("Payout PayPal fallito", e);
             return false;
         }
     }
 
-    // prendo il token di accesso per l'API PayPal'
+    // prendo il token di accesso per l'API PayPal
     private String ottieniToken() {
         String base64 = Base64.getEncoder()
                 .encodeToString((clientId + ":" + clientSecret).getBytes(StandardCharsets.UTF_8));
@@ -91,7 +91,6 @@ public class PagamentoAdapter implements PagamentoService {
                 .accessToken();
     }
 
-
     record RichiestaPayout(
             @JsonProperty("sender_batch_header") Intestazione intestazione,
             List<VocePayout> items) {}
@@ -104,7 +103,7 @@ public class PagamentoAdapter implements PagamentoService {
             @JsonProperty("recipient_type") String tipoDestinatario,
             String receiver,
             Importo amount,
-            String note){}
+            String note) {}
 
     record Importo(String value, String currency) {}
 

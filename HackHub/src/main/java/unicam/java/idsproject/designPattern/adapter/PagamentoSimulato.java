@@ -3,7 +3,7 @@ package unicam.java.idsproject.designPattern.adapter;
 import unicam.java.idsproject.model.entita.Registrazione;
 
 /**
- * Classe utilizzata per rappresenta un servizio di pagamento simulato.
+ * Classe utilizzata per rappresentare un servizio di pagamento simulato.
  * Usata quando non è disponibile un sistema di pagamento reale.
  */
 public class PagamentoSimulato implements PagamentoService {

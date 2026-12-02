@@ -29,6 +29,8 @@ public class GestoreCall {
     @Autowired
     private CalendarService calendarService;
 
+    private static final long DURATA_SLOT_MINUTI = 30;
+
     public String gestisciCall(Long idCall, Long idUtente, boolean scelta){
         Call call = callRepository.cercaCallId(idCall);
         if(call == null)
@@ -49,10 +51,8 @@ public class GestoreCall {
             richiestaSupportoRepository.save(richiesta);
             return "Call accettata";
         }else{
-            calendarService.liberaSlot(call.getData());
+            calendarService.liberaSlot(call.getMentore().getUtente().getNomeUtente(),call.getData());
             richiesta.setCall(null);
-            richiesta.setStato(StatoRichiesta.IN_ATTESA);
-            richiestaSupportoRepository.save(richiesta);
             callRepository.delete(call);
             richiesta.setStato(StatoRichiesta.IN_ATTESA);
             richiestaSupportoRepository.save(richiesta);
@@ -114,7 +114,7 @@ public class GestoreCall {
         if(hackathon.getStato() != StatoHackathon.IN_CORSO)
             throw new IllegalArgumentException("Errore, hackathon non in corso");
 
-        if(request.getData().isBefore(hackathon.getDataInizio()) || request.getData().isAfter(hackathon.getDataFine()))
+        if(request.getData() == null || request.getData().isBefore(hackathon.getDataInizio()) || request.getData().isAfter(hackathon.getDataFine()))
             throw new IllegalArgumentException("Errore, data non valida");
 
         //prendo il mentore dell'hackathon riferito all'utenteMentore
@@ -123,10 +123,13 @@ public class GestoreCall {
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Errore, non sei un mentore"));
 
-        if(!calendarService.verificaDisponibilita(request.getData()))
+        // suponendo una call di 30min verifico se esiste già una call per quel mentore in quella fascia oraria
+        if(callRepository.esisteCallInFascia(idMentore,
+                request.getData().minusMinutes(DURATA_SLOT_MINUTI),
+                request.getData().plusMinutes(DURATA_SLOT_MINUTI)))
             throw new IllegalArgumentException("Errore, slot già occupato");
 
-        String link = calendarService.prenotaSlot(request.getData());
+        String link = calendarService.prenotaSlot(mentore.getUtente().getNomeUtente(),request.getData());
 
         Call call = new Call(request.getData(), link, richiesta, mentore);
         callRepository.save(call);

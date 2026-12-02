@@ -5,10 +5,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 @Configuration
 @Slf4j
 public class ConfigurazioneAdapter {
-
 
     @Bean
     public CalendarService calendarService(
@@ -17,9 +19,9 @@ public class ConfigurazioneAdapter {
             @Value("${google.calendar.time-zone:Europe/Rome}") String fuso,
             @Value("${google.calendar.slot-minutes:30}") long durataSlot) {
 
-        if (percorso.isBlank() || calendarId.isBlank()) {
+        if (percorso.isBlank() || calendarId.isBlank()|| !Files.exists(Path.of(percorso))){
             log.warn("Google Calendar non configurato, utilizzo del calendario simulato");
-            return new CalendarSimulato(durataSlot);
+            return new CalendarSimulato();
         }
         return new CalendarAdapter(percorso, calendarId, fuso, durataSlot);
     }
@@ -31,7 +33,7 @@ public class ConfigurazioneAdapter {
             @Value("${paypal.currency:USD}") String valuta) {
 
         if (clientId.isBlank() || clientSecret.isBlank()) {
-            log.warn("PayPal non configurato: uso il pagamento simulato");
+            log.warn("PayPal non configurato, utilizzo del pagamento simulato");
             return new PagamentoSimulato();
         }
         return new PagamentoAdapter(clientId, clientSecret, valuta);

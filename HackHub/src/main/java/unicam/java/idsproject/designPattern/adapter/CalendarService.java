@@ -3,32 +3,24 @@ package unicam.java.idsproject.designPattern.adapter;
 import java.time.LocalDateTime;
 
 /**
- * Servizio per la gestione della disponibilità di slot temporali in un calendario.
- * Definisce le operazioni necessarie per verificare la disponibilità di una data e ora,
- * prenotare uno slot e liberare uno slot precedentemente occupato.
+ * Servizio per la prenotazione e la liberazione degli slot temporali
+ * delle call di supporto dei mentori.
  */
 public interface CalendarService {
     /**
-     * Verifica se lo slot temporale corrispondente alla data e ora specificate è disponibile.
-     *
-     * @param data data e ora dello slot temporale da verificare
-     * @return true se lo slot è disponibile, false in caso contrario
-     */
-    boolean verificaDisponibilita(LocalDateTime data);
-
-    /**
      * Prenota lo slot temporale corrispondente alla data e ora specificate.
      *
+     * @param nomeMentore nome utente del mentore che terrà la call
      * @param data data e ora dello slot temporale da prenotare
-     * @return identificativo o conferma della prenotazione dello slot
+     * @return link dell'evento calendar da salvare nella call
      */
-    String prenotaSlot(LocalDateTime data);
+    String prenotaSlot(String nomeMentore, LocalDateTime data);
 
     /**
-     * Libera lo slot temporale corrispondente alla data e ora specificate,
-     * rendendolo nuovamente disponibile per eventuali prenotazioni successive.
+     * Libera lo slot temporale prenotato dal mentore alla data e ora specificate.
      *
+     * @param nomeMentore nome utente del mentore a cui appartiene lo slot
      * @param data data e ora dello slot temporale da liberare
      */
-    void liberaSlot(LocalDateTime data);
+    void liberaSlot(String nomeMentore, LocalDateTime data);
 }
