@@ -4,6 +4,7 @@ package unicam.java.idsproject.logic.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import unicam.java.idsproject.controller.DTO.request.InviaSottomissioneRequest;
+import unicam.java.idsproject.logic.service.interfacce.IGestoreSottomissione;
 import unicam.java.idsproject.model.enumerazione.StatoHackathon;
 import unicam.java.idsproject.model.repository.HackathonRepository;
 import unicam.java.idsproject.model.repository.RegistrazioneRepository;
@@ -15,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class GestoreSottomissione {
+public class GestoreSottomissione implements IGestoreSottomissione {
     @Autowired
     private HackathonRepository hackathonRepository;
     @Autowired
@@ -23,6 +24,7 @@ public class GestoreSottomissione {
     @Autowired
     private SottomissioneRepository sottomissioneRepository;
 
+    @Override
     public String inviaSottomissione(Long idTeam, Long idHackathon, InviaSottomissioneRequest request){
         if(request.getFile() == null || request.getFile().isBlank())
             throw new IllegalArgumentException("Errore, file inesistente");
@@ -58,7 +60,7 @@ public class GestoreSottomissione {
         return "Sottomissione inviata con successo";
     }
 
-
+    @Override
     public List<Sottomissione> visualizzaSottomissioni(Long idUtente){
         List<Hackathon> hackathonList = hackathonRepository.cercaHackathonByIdUtenteStaff(idUtente);
         if(hackathonList.isEmpty())

@@ -2,6 +2,7 @@ package unicam.java.idsproject.logic.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import unicam.java.idsproject.logic.service.interfacce.IGestoreInvito;
 import unicam.java.idsproject.model.repository.InvitoRepository;
 import unicam.java.idsproject.model.repository.TeamRepository;
 import unicam.java.idsproject.model.repository.UtenteRegistratoRepository;
@@ -12,7 +13,7 @@ import unicam.java.idsproject.model.entita.UtenteRegistrato;
 import java.util.List;
 
 @Service
-public class GestoreInvito {
+public class GestoreInvito implements IGestoreInvito {
     @Autowired
     private UtenteRegistratoRepository utenteRegistratoRepository;
     @Autowired
@@ -20,10 +21,12 @@ public class GestoreInvito {
     @Autowired
     private TeamRepository teamRepository;
 
+    @Override
     public List<Invito> visualizzaInviti(Long idUtenteRegistrato){
         return invitoRepository.cercaInviti(idUtenteRegistrato);
     }
 
+    @Override
     public String gestisciInvito(Long idInvito, Long idUtenteRegistrato, boolean scelta){
         Invito invito = invitoRepository.cercaInvito(idInvito);
         if(invito == null)
@@ -31,10 +34,7 @@ public class GestoreInvito {
 
         UtenteRegistrato utente = utenteRegistratoRepository.cercaUtenteId(idUtenteRegistrato);
 
-        if(!scelta) {
-            invitoRepository.delete(invito);
-            return "Invito rifiutato";
-        }
+
 
         if(!utente.getInviti().contains(invito))
             throw new IllegalArgumentException("Errore, noon puoi gestire questo invito");
@@ -42,15 +42,17 @@ public class GestoreInvito {
         if(utente.getTeam() != null)
             throw new IllegalArgumentException("Errore, l'utente appartiene ad un team");
 
-//        utente.setTeam(invito.getTeam());
-//        utenteRegistratoRepository.save(utente);
-//        invitoRepository.delete(invito);
+        if(!scelta) {
+            invitoRepository.delete(invito);
+            return "Invito rifiutato";
+        }
         utente.getInviti().remove(invito);
         utente.setTeam(invito.getTeam());
         utenteRegistratoRepository.save(utente);
         return "Invito accettato";
     }
 
+    @Override
     public String invitaUtente(String nomeUtente, Long idTeam){
         Team team = teamRepository.cercaTeamById(idTeam);
         if(team == null)

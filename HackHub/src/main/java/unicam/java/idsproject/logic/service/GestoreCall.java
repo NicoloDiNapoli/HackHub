@@ -6,6 +6,7 @@ import org.springframework.transaction.annotation.Transactional;
 import unicam.java.idsproject.controller.DTO.request.InviaRichiestSupportoRequest;
 import unicam.java.idsproject.controller.DTO.request.ProponiCallRequest;
 import unicam.java.idsproject.designPattern.adapter.CalendarService;
+import unicam.java.idsproject.logic.service.interfacce.IGestoreCall;
 import unicam.java.idsproject.model.entita.*;
 import unicam.java.idsproject.model.enumerazione.StatoHackathon;
 import unicam.java.idsproject.model.enumerazione.StatoRichiesta;
@@ -15,7 +16,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
-public class GestoreCall {
+public class GestoreCall  implements IGestoreCall {
     @Autowired
     private CallRepository callRepository;
     @Autowired
@@ -28,9 +29,9 @@ public class GestoreCall {
     private RegistrazioneRepository registrazioneRepository;
     @Autowired
     private CalendarService calendarService;
-
     private static final long DURATA_SLOT_MINUTI = 30;
 
+    @Override
     public String gestisciCall(Long idCall, Long idUtente, boolean scelta){
         Call call = callRepository.cercaCallId(idCall);
         if(call == null)
@@ -60,6 +61,7 @@ public class GestoreCall {
         }
     }
 
+    @Override
     public String inviaRichiestaSupporto(Long idTeam, Long idHackathon, InviaRichiestSupportoRequest request){
         if(request.getDescrizione() == null || request.getDescrizione().isBlank())
             throw new IllegalArgumentException("Errore, descrizione non valida");
@@ -83,6 +85,7 @@ public class GestoreCall {
         return "Richiesta creata con successo";
     }
 
+    @Override
     public List<RichiestaSupporto> visualizzaRichieste(Long idMentore, Long idHackathon){
         Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
         if(hackathon == null) throw new NullPointerException("Errore, hackathon non trovato");
@@ -104,10 +107,12 @@ public class GestoreCall {
         return richiestaSupportoRepository.cercaRichiesteInAttesa(idHackathon);
     }
 
+    @Override
     @Transactional
     public String proponiCall(Long idRichiesta, Long idMentore, ProponiCallRequest request){
         RichiestaSupporto richiesta = richiestaSupportoRepository.cercaRichiesta(idRichiesta);
         if(richiesta == null) throw new NullPointerException("Errore, richiesta non trovata");
+        if(richiesta.getStato() != StatoRichiesta.IN_ATTESA) throw new IllegalArgumentException("Errore, richiesta già gestita");
 
         Hackathon hackathon = richiesta.getRegistrazione().getHackathon();
 
@@ -141,6 +146,7 @@ public class GestoreCall {
         return "Call proposta con successo";
     }
 
+    @Override
     public List<Call> visualizzaCall(Long idTeam, Long idHackathon){
         Registrazione registrazione = registrazioneRepository.cercaTeamIscritto(idTeam, idHackathon);
         if(registrazione == null) throw new NullPointerException("Errore, team non iscritto");

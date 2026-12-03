@@ -1,25 +1,23 @@
 package unicam.java.idsproject.controller;
 
-import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import unicam.java.idsproject.controller.DTO.request.CreaTeamRequest;
-import unicam.java.idsproject.logic.service.GestoreRegistrazione;
-import unicam.java.idsproject.logic.service.GestoreTeam;
+import unicam.java.idsproject.logic.service.interfacce.IGestoreRegistrazione;
+import unicam.java.idsproject.logic.service.interfacce.IGestoreTeam;
 
 @Validated
 @RestController
 @RequestMapping("/api/team")
 public class TeamController {
     @Autowired
-    private GestoreTeam gestoreTeam;
+    private IGestoreTeam gestoreTeam;
     @Autowired
-    private GestoreRegistrazione gestoreRegistrazione;
+    private IGestoreRegistrazione gestoreRegistrazione;
 
-    // POST /api/team?idCreatore=1
     @PostMapping
     public ResponseEntity<String> creaTeam(@RequestParam Long idCreatore, @Validated @RequestBody CreaTeamRequest request) {
         try{
@@ -29,7 +27,6 @@ public class TeamController {
         }
     }
 
-    // POST /api/team/{idTeam}/iscrizioni/{idHackathon}
     @PostMapping("/{idTeam}/iscrizioni/{idHackathon}")
     public ResponseEntity<String> iscriviTeam(@PathVariable Long idTeam, @PathVariable Long idHackathon) {
         try{

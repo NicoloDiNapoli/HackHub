@@ -4,6 +4,8 @@ package unicam.java.idsproject.logic.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import unicam.java.idsproject.controller.DTO.request.CreaTeamRequest;
+import unicam.java.idsproject.logic.service.interfacce.IGestoreInvito;
+import unicam.java.idsproject.logic.service.interfacce.IGestoreTeam;
 import unicam.java.idsproject.model.repository.TeamRepository;
 import unicam.java.idsproject.model.repository.UtenteRegistratoRepository;
 import unicam.java.idsproject.model.entita.Team;
@@ -11,15 +13,15 @@ import unicam.java.idsproject.model.entita.UtenteRegistrato;
 import java.util.List;
 
 @Service
-public class GestoreTeam {
+public class GestoreTeam implements IGestoreTeam {
     @Autowired
     private UtenteRegistratoRepository utenteRegistratoRepository;
     @Autowired
     private TeamRepository teamRepository;
     @Autowired
-    private GestoreInvito gestoreInvito;
+    private IGestoreInvito gestoreInvito;
 
-
+    @Override
     public String creaTeam(Long idCreatore, CreaTeamRequest request) {
         Team team = teamRepository.cercaTeamByNome(request.getNomeTeam());
         if(team != null)

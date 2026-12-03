@@ -10,7 +10,7 @@ import unicam.java.idsproject.controller.DTO.DTOMapper;
 import unicam.java.idsproject.controller.DTO.RichiestaSupportoDTO;
 import unicam.java.idsproject.controller.DTO.request.InviaRichiestSupportoRequest;
 import unicam.java.idsproject.controller.DTO.request.ProponiCallRequest;
-import unicam.java.idsproject.logic.service.GestoreCall;
+import unicam.java.idsproject.logic.service.interfacce.IGestoreCall;
 
 import java.util.List;
 
@@ -20,7 +20,7 @@ import java.util.List;
 public class CallController {
 
     @Autowired
-    private GestoreCall gestoreCall;
+    private IGestoreCall gestoreCall;
     @Autowired
     private DTOMapper dtoMapper;
 

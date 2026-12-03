@@ -1,6 +1,5 @@
 package unicam.java.idsproject.controller;
 
-import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -8,7 +7,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import unicam.java.idsproject.controller.DTO.DTOMapper;
 import unicam.java.idsproject.controller.DTO.InvitoDTO;
-import unicam.java.idsproject.logic.service.GestoreInvito;
+import unicam.java.idsproject.logic.service.interfacce.IGestoreInvito;
 
 import java.util.List;
 
@@ -17,7 +16,7 @@ import java.util.List;
 @RequestMapping("/api/inviti")
 public class InvitoController {
     @Autowired
-    private GestoreInvito gestoreInvito;
+    private IGestoreInvito gestoreInvito;
     @Autowired
     private DTOMapper dtoMapper;
 

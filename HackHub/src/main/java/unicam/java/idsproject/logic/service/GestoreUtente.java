@@ -7,15 +7,17 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import unicam.java.idsproject.controller.DTO.request.AccessoRequest;
 import unicam.java.idsproject.controller.DTO.request.RegistrazioneRequest;
+import unicam.java.idsproject.logic.service.interfacce.IGestoreUtente;
 import unicam.java.idsproject.model.entita.UtenteRegistrato;
 import unicam.java.idsproject.model.repository.UtenteRegistratoRepository;
 
 @Service
-public class GestoreUtente {
+public class GestoreUtente implements IGestoreUtente {
 
     @Autowired
     private UtenteRegistratoRepository utenteRegistratoRepository;
 
+    @Override
     public String accedi(AccessoRequest request) {
         if (request.getNomeUtente().isBlank() || request.getPassword().isBlank())
             throw new IllegalArgumentException("Errore, campi mancanti");
@@ -34,6 +36,7 @@ public class GestoreUtente {
         }
     }
 
+    @Override
     public String registrati(RegistrazioneRequest request) {
         if (request.getEmail() == null || request.getEmail().isBlank())
             throw new IllegalArgumentException("Errore, email non valida");

@@ -7,6 +7,7 @@ import unicam.java.idsproject.controller.DTO.request.CreaHackathonRequest;
 import unicam.java.idsproject.controller.DTO.request.InviaSegnalazioneRequest;
 import unicam.java.idsproject.designPattern.adapter.PagamentoService;
 import unicam.java.idsproject.designPattern.builder.HackathonBuilder;
+import unicam.java.idsproject.logic.service.interfacce.IGestoreHackathon;
 import unicam.java.idsproject.model.entita.*;
 import unicam.java.idsproject.model.enumerazione.StatoHackathon;
 import unicam.java.idsproject.model.repository.*;
@@ -16,7 +17,7 @@ import java.util.List;
 
 
 @Service
-public class GestoreHackathon {
+public class GestoreHackathon implements IGestoreHackathon {
     @Autowired
     private UtenteRegistratoRepository utenteRegistratoRepository;
     @Autowired
@@ -30,7 +31,7 @@ public class GestoreHackathon {
     @Autowired
     private PagamentoService pagamentoService;
 
-
+    @Override
     public String creaHackathon(Long idOrganizzatore, CreaHackathonRequest request) {
         if(!controllaDati(idOrganizzatore, request))
             throw new IllegalArgumentException("Errore, dati non validi");
@@ -63,6 +64,7 @@ public class GestoreHackathon {
         return "Hackathon creato con successo";
     }
 
+    @Override
     public String proclamaVincitore(Long idOrganizzatore, Long idHackathon, Long idTeam){
         Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
         if(hackathon == null)
@@ -86,6 +88,7 @@ public class GestoreHackathon {
         return "Vincitore proclamato con successo";
     }
 
+    @Override
     @Transactional
     public String emettiPremio(Long idOrganizzatore, Long idHackathon){
         Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
@@ -158,10 +161,12 @@ public class GestoreHackathon {
         return true;
     }
 
+    @Override
     public List<Hackathon> visualizzaHackathon(){
         return hackathonRepository.findAll();
     }
 
+    @Override
     public List<SegnalazioneViolazione> visualizzaSegnalazioni(Long idOrganizzatore, Long idHackathon) {
         Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
         if(hackathon == null)
@@ -173,6 +178,7 @@ public class GestoreHackathon {
         return segnalazioneRepository.cercaSegnalazioniByHackathonId(idHackathon);
     }
 
+    @Override
     public String inviaSegnalazione(Long idMentore, Long idHackathon, InviaSegnalazioneRequest request){
 
         if(request.getDescrizione() == null || request.getDescrizione().isBlank())
@@ -211,7 +217,9 @@ public class GestoreHackathon {
 
     }
 
+    @Override
     public String aggiungiMentore(Long idOrganizzatore, Long idHackathon, String nomeUtente){
+
         Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
         if (hackathon == null) {
             throw new IllegalArgumentException("Errore, hackathon non trovato");
@@ -228,6 +236,11 @@ public class GestoreHackathon {
             throw new IllegalArgumentException("Errore, utente non trovato");
         }
 
+        if (hackathon.getMentori().stream()
+                .anyMatch(m -> m.getUtente().getNomeUtente().equals(nomeUtente))) {
+            throw new IllegalArgumentException("Errore, mentore già assegnato all'hackathon");
+        }
+
         Mentore mentore = new Mentore(utente, hackathon);
         hackathon.getMentori().add(mentore);
         hackathonRepository.save(hackathon);
@@ -235,6 +248,7 @@ public class GestoreHackathon {
         return "Mentore aggiunto con successo";
     }
 
+    @Override
     public void aggiornaStatoHackathon(LocalDateTime dataAttuale){
         List<Hackathon> hackathons = hackathonRepository.cercaHackathonNonConclusi();
 

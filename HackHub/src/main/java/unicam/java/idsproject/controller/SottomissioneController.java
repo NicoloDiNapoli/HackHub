@@ -9,8 +9,8 @@ import unicam.java.idsproject.controller.DTO.DTOMapper;
 import unicam.java.idsproject.controller.DTO.SottomissioneDTO;
 import unicam.java.idsproject.controller.DTO.request.InviaSottomissioneRequest;
 import unicam.java.idsproject.controller.DTO.request.ValutaSottomissioneRequest;
-import unicam.java.idsproject.logic.service.GestoreSottomissione;
-import unicam.java.idsproject.logic.service.GestoreValutazione;
+import unicam.java.idsproject.logic.service.interfacce.IGestoreSottomissione;
+import unicam.java.idsproject.logic.service.interfacce.IGestoreValutazione;
 
 import java.util.List;
 
@@ -20,9 +20,9 @@ import java.util.List;
 public class SottomissioneController {
 
     @Autowired
-    private GestoreSottomissione gestoreSottomissione;
+    private IGestoreSottomissione gestoreSottomissione;
     @Autowired
-    private GestoreValutazione gestoreValutazione;
+    private IGestoreValutazione gestoreValutazione;
     @Autowired
     private DTOMapper dtoMapper;
 

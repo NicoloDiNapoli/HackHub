@@ -1,10 +1,10 @@
 package unicam.java.idsproject.logic.service;
 
 
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import unicam.java.idsproject.controller.DTO.request.ValutaSottomissioneRequest;
+import unicam.java.idsproject.logic.service.interfacce.IGestoreValutazione;
 import unicam.java.idsproject.model.repository.HackathonRepository;
 import unicam.java.idsproject.model.repository.SottomissioneRepository;
 import unicam.java.idsproject.model.entita.Hackathon;
@@ -13,13 +13,13 @@ import unicam.java.idsproject.model.enumerazione.StatoHackathon;
 import unicam.java.idsproject.model.entita.Valutazione;
 
 @Service
-public class GestoreValutazione {
+public class GestoreValutazione implements IGestoreValutazione {
     @Autowired
     private SottomissioneRepository sottomissioneRepository;
     @Autowired
     private HackathonRepository hackathonRepository;
 
-
+    @Override
     public String valutaSottomissione(Long idHackathon, Long idTeam, Long idGiudice, ValutaSottomissioneRequest request) {
         if(request.getVoto() < 0 || request.getVoto() > 10)
             throw new IllegalArgumentException("Errore, voto fuori intervallo (0 - 10)");
