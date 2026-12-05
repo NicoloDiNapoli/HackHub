@@ -6,6 +6,6 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 public class InviaSottomissioneRequest {
-    private String file;
+    private String linkGit;
     private String titolo;
 }

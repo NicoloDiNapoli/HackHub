@@ -10,7 +10,7 @@ public class SottomissioneDTO {
     private String nomeHackathon;
     private String nomeTeam;
     private String titolo;
-    private String file;
+    private String linkGit;
     private Double voto;
     private String giudizio;
 }

@@ -26,13 +26,13 @@ public class GestoreSottomissione implements IGestoreSottomissione {
 
     @Override
     public String inviaSottomissione(Long idTeam, Long idHackathon, InviaSottomissioneRequest request){
-        if(request.getFile() == null || request.getFile().isBlank())
-            throw new IllegalArgumentException("Errore, file inesistente");
+        if(request.getLinkGit() == null || request.getLinkGit().isBlank())
+            throw new IllegalArgumentException("Errore, linkGit inesistente");
 
         Hackathon hackathon = hackathonRepository.cercaHackathonId(idHackathon);
 
         if (hackathon == null )
-            throw new IllegalArgumentException("Errore, scadenza superata");
+            throw new IllegalArgumentException("Errore, hackathon inesistente");
 
         if(hackathon.getStato() != StatoHackathon.IN_CORSO)
             throw new IllegalArgumentException("Errore, hackathon non in corso");
@@ -42,7 +42,7 @@ public class GestoreSottomissione implements IGestoreSottomissione {
             throw new NullPointerException("Errore, team non iscritto all'hackathon");
 
         if(registrazione.getSottomissione() == null){
-            Sottomissione sottomissione = new Sottomissione(request.getFile(), request.getTitolo());
+            Sottomissione sottomissione = new Sottomissione(request.getLinkGit(), request.getTitolo());
             sottomissione.setRegistrazione(registrazione);
             sottomissioneRepository.save(sottomissione);
 
@@ -51,7 +51,7 @@ public class GestoreSottomissione implements IGestoreSottomissione {
         }else{
             Sottomissione vecchiaSottomissione = registrazione.getSottomissione();
 
-            vecchiaSottomissione.setFile(request.getFile());
+            vecchiaSottomissione.setLinkGit(request.getLinkGit());
             vecchiaSottomissione.setTitolo(request.getTitolo());
 
             sottomissioneRepository.save(vecchiaSottomissione);

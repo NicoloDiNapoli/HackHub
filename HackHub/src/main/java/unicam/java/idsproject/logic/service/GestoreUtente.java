@@ -62,6 +62,6 @@ public class GestoreUtente implements IGestoreUtente {
                 passwordCodificata
         );
         utenteRegistratoRepository.save(utente);
-        return "Utente creato";
+        return "Utente creato con id: " + utente.getIdUtente();
     }
 }

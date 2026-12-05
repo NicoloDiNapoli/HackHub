@@ -3,6 +3,7 @@ package unicam.java.idsproject.logic.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import unicam.java.idsproject.controller.DTO.request.CreaTeamRequest;
 import unicam.java.idsproject.logic.service.interfacce.IGestoreInvito;
 import unicam.java.idsproject.logic.service.interfacce.IGestoreTeam;
@@ -22,6 +23,7 @@ public class GestoreTeam implements IGestoreTeam {
     private IGestoreInvito gestoreInvito;
 
     @Override
+    @Transactional
     public String creaTeam(Long idCreatore, CreaTeamRequest request) {
         Team team = teamRepository.cercaTeamByNome(request.getNomeTeam());
         if(team != null)
@@ -46,7 +48,7 @@ public class GestoreTeam implements IGestoreTeam {
         for(UtenteRegistrato invitato : invitati)
             gestoreInvito.invitaUtente(invitato.getNomeUtente(), team.getIdTeam());
 
-        return "Team creato con successo";
+        return "Team creato con successo con id: " + team.getIdTeam();
     }
 
 

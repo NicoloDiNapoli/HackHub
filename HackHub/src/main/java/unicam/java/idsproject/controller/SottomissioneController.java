@@ -50,7 +50,7 @@ public class SottomissioneController {
         }
     }
 
-    @GetMapping
+    @GetMapping("/visualizza")
     public ResponseEntity<?> visualizzaSottomissioni(@RequestParam Long idUtente) {
         try {
             List<SottomissioneDTO> sottomissioni = gestoreSottomissione.visualizzaSottomissioni(idUtente).stream()

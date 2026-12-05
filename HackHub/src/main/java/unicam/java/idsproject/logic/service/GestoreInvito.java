@@ -33,19 +33,19 @@ public class GestoreInvito implements IGestoreInvito {
             throw new IllegalArgumentException("Invito non trovato");
 
         UtenteRegistrato utente = utenteRegistratoRepository.cercaUtenteId(idUtenteRegistrato);
-
-
-
         if(!utente.getInviti().contains(invito))
             throw new IllegalArgumentException("Errore, noon puoi gestire questo invito");
 
+        if(!scelta) {
+            utente.getInviti().remove(invito);
+            utenteRegistratoRepository.save(utente);
+            //invitoRepository.delete(invito);
+            return "Invito rifiutato";
+        }
         if(utente.getTeam() != null)
             throw new IllegalArgumentException("Errore, l'utente appartiene ad un team");
 
-        if(!scelta) {
-            invitoRepository.delete(invito);
-            return "Invito rifiutato";
-        }
+
         utente.getInviti().remove(invito);
         utente.setTeam(invito.getTeam());
         utenteRegistratoRepository.save(utente);

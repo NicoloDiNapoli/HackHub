@@ -119,8 +119,11 @@ public class GestoreCall  implements IGestoreCall {
         if(hackathon.getStato() != StatoHackathon.IN_CORSO)
             throw new IllegalArgumentException("Errore, hackathon non in corso");
 
-        if(request.getData() == null || request.getData().isBefore(hackathon.getDataInizio()) || request.getData().isAfter(hackathon.getDataFine()))
-            throw new IllegalArgumentException("Errore, data non valida");
+        if(request.getData() == null )
+            throw new IllegalArgumentException("Errore, la data non può essere null");
+
+        if(request.getData().isBefore(hackathon.getDataInizio()) || request.getData().isAfter(hackathon.getDataFine()))
+            throw new IllegalArgumentException("Errore, la data è fuori dal range dell'hackathon");
 
         //prendo il mentore dell'hackathon riferito all'utenteMentore
         Mentore mentore = hackathon.getMentori().stream()

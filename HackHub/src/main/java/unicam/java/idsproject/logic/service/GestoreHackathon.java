@@ -115,19 +115,19 @@ public class GestoreHackathon implements IGestoreHackathon {
 
     private boolean controllaDati(Long idOrganizzatore, CreaHackathonRequest request) {
         if (idOrganizzatore == null)
-            throw new IllegalArgumentException("Null organizzatore");
+            throw new IllegalArgumentException("l'organizzatore non può essere null");
         if (request.getRegolamento() == null || request.getRegolamento().isBlank())
-            throw new IllegalArgumentException("Null o vuoto regolamento");
+            throw new IllegalArgumentException("il regolamento non può essere null o vuoto");
         if (request.getScadenzaIscrizioni() == null)
-            throw new IllegalArgumentException("Null scadenzaIscrizioni");
+            throw new IllegalArgumentException("scadenzaIscrizioni non può essere null");
         if (request.getDataInizio() == null)
-            throw new IllegalArgumentException("Null dataInizio");
+            throw new IllegalArgumentException("dataInizio non può essere null");
         if (request.getDataFine() == null)
-            throw new IllegalArgumentException("Null dataFine");
+            throw new IllegalArgumentException("dataFine non può essere null");
         if (request.getLuogo() == null || request.getLuogo().isBlank())
-            throw new IllegalArgumentException("Null o vuoto luogo");
+            throw new IllegalArgumentException("il luogo non può essere null o vuoto");
         if (request.getNomeGiudice() == null)
-            throw new IllegalArgumentException("Null giudice");
+            throw new IllegalArgumentException("il giudice non può essere null");
         if (request.getPremio() < 0) {
             throw new IllegalStateException("Il premio non può essere negativo.");
         }
@@ -157,7 +157,7 @@ public class GestoreHackathon implements IGestoreHackathon {
             }
         }
         if (request.getNome() == null || request.getNome().isBlank())
-            throw new IllegalArgumentException("Null o vuoto nome");
+            throw new IllegalArgumentException("il nome non può essere null o vuoto");
         return true;
     }
 
@@ -213,7 +213,7 @@ public class GestoreHackathon implements IGestoreHackathon {
             }
         }
 
-        return "registrazione non trovata";
+        throw new IllegalArgumentException("Registrazione non trovata");
 
     }
 
@@ -239,6 +239,14 @@ public class GestoreHackathon implements IGestoreHackathon {
         if (hackathon.getMentori().stream()
                 .anyMatch(m -> m.getUtente().getNomeUtente().equals(nomeUtente))) {
             throw new IllegalArgumentException("Errore, mentore già assegnato all'hackathon");
+        }
+
+        if(hackathon.getGiudice().getUtente().getNomeUtente().equals(nomeUtente)){
+            throw new IllegalArgumentException("Errore, utente già presente come giudice");
+        }
+
+        if(hackathon.getOrganizzatore().getUtente().getNomeUtente().equals(nomeUtente)){
+            throw new IllegalArgumentException("Errore, utente già presente come organizzatore");
         }
 
         Mentore mentore = new Mentore(utente, hackathon);

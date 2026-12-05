@@ -81,7 +81,7 @@ public class HackathonController {
     }
 
     @GetMapping("/{idHackathon}/segnalazioni")
-    public ResponseEntity<List<SegnalazioneDTO>> visualizzaSegnalazioni(@PathVariable Long idHackathon, @RequestParam Long idOrganizzatore) {
+    public ResponseEntity<?> visualizzaSegnalazioni(@PathVariable Long idHackathon, @RequestParam Long idOrganizzatore) {
         List<SegnalazioneDTO> segnalazioni = null;
         try {
             segnalazioni = gestoreHackathon.visualizzaSegnalazioni(idOrganizzatore, idHackathon).stream()
@@ -89,7 +89,7 @@ public class HackathonController {
                     .toList();
             return ResponseEntity.ok(segnalazioni);
         }catch(Exception e){
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(segnalazioni);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage());
         }
     }
 }

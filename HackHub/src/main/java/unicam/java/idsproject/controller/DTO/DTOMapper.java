@@ -37,7 +37,7 @@ public class DTOMapper {
         sottomissioneDTO.setNomeHackathon(sottomissione.getRegistrazione().getHackathon().getNome());
         sottomissioneDTO.setNomeTeam(sottomissione.getRegistrazione().getTeam().getNome());
         sottomissioneDTO.setTitolo(sottomissione.getTitolo());
-        sottomissioneDTO.setFile(sottomissione.getFile());
+        sottomissioneDTO.setLinkGit(sottomissione.getLinkGit());
         if (sottomissione.getValutazione() != null) {
             sottomissioneDTO.setVoto(sottomissione.getValutazione().getVoto());
             sottomissioneDTO.setGiudizio(sottomissione.getValutazione().getGiudizio());

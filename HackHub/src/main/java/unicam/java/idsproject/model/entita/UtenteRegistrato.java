@@ -12,13 +12,12 @@ import java.util.List;
 @NoArgsConstructor
 public class UtenteRegistrato {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idUtente;
     @Column(nullable = false, unique = true)
     private String nomeUtente;
     private String nome;
     private String cognome;
-    // pasword non salvata in modo crittografato
     @Column(nullable = false, length = 100)
     private String password;
     @Column(unique = true)

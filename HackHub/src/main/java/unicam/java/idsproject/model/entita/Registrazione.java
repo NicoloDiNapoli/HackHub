@@ -14,7 +14,7 @@ import java.util.List;
 @NoArgsConstructor
 public class Registrazione {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idRegistrazione;
 
     private LocalDateTime dataRegistrazione;

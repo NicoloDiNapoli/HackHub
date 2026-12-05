@@ -33,8 +33,11 @@ public class GestoreRegistrazione implements IGestoreRegistrazione {
         if(team == null)
             throw new NullPointerException("Errore, Team non trovato");
 
-        if(hackathon.getStato() != StatoHackathon.IN_ISCRIZIONE || hackathon.getDimensioneTeamMax() < team.getMembri().size())
-            throw new IllegalArgumentException("Errore, vincoli non rispettati");
+        if(hackathon.getStato() != StatoHackathon.IN_ISCRIZIONE)
+            throw new IllegalArgumentException("Errore, hackathon non in iscrizione");
+
+        if(hackathon.getDimensioneTeamMax() < team.getMembri().size())
+            throw new IllegalArgumentException("Errore, dimensione team non rispettata");
 
         boolean membroStaffNelTeam = team.getMembri().stream().anyMatch(membro -> {
             Long idUtente = membro.getIdUtente();
