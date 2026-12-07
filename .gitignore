@@ -2,6 +2,6 @@
 *.vpp.lck
 *.vpp.bak_*
 
-# File DS.Store MacOS
-.DS_Store
 .idea
+.DS_Store
+/HackHub/target
