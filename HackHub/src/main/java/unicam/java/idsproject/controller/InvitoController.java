@@ -30,7 +30,7 @@ public class InvitoController {
     }
 
     @GetMapping
-    public ResponseEntity<List<InvitoDTO>> visualizzaInviti(@RequestParam Long idUtente) {
+    public ResponseEntity<?> visualizzaInviti(@RequestParam Long idUtente) {
         List<InvitoDTO> inviti = null;
         try {
             inviti = gestoreInvito.visualizzaInviti(idUtente).stream()
@@ -39,7 +39,7 @@ public class InvitoController {
 
             return ResponseEntity.ok(inviti);
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(inviti);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage());
         }
     }
 

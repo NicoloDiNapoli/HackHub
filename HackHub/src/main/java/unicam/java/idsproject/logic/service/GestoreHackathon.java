@@ -23,8 +23,6 @@ public class GestoreHackathon implements IGestoreHackathon {
     @Autowired
     private HackathonRepository hackathonRepository;
     @Autowired
-    private TeamRepository teamRepository;
-    @Autowired
     private RegistrazioneRepository registrazioneRepository;
     @Autowired
     private SegnalazioneRepository segnalazioneRepository;

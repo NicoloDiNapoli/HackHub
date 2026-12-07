@@ -12,7 +12,6 @@ import java.time.LocalDateTime;
 
 @Service
 public class GestoreTempo implements IGestoreTempo {
-    private LocalDateTime dataAttuale;
     @Autowired
     private IGestoreHackathon gestoreHackathon;
 
@@ -20,7 +19,7 @@ public class GestoreTempo implements IGestoreTempo {
     @Transactional
     @Scheduled(fixedRate = 20000) // ogni 60 secondi
     public void aggiornaStatoHackathon(){
-        dataAttuale = LocalDateTime.now();
+        LocalDateTime dataAttuale = LocalDateTime.now();
         gestoreHackathon.aggiornaStatoHackathon(dataAttuale);
     }
 }

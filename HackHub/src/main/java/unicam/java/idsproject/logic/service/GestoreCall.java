@@ -24,8 +24,6 @@ public class GestoreCall  implements IGestoreCall {
     @Autowired
     private HackathonRepository hackathonRepository;
     @Autowired
-    private UtenteRegistratoRepository utenteRegistratoRepository;
-    @Autowired
     private RegistrazioneRepository registrazioneRepository;
     @Autowired
     private CalendarService calendarService;
