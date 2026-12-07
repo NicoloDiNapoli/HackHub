@@ -23,7 +23,7 @@ public class RichiestaSupporto {
     @ManyToOne
     private Registrazione registrazione;
 
-    @OneToOne(mappedBy = "richiestaSupporto")
+    @OneToOne(mappedBy = "richiestaSupporto", cascade = CascadeType.ALL, orphanRemoval = true)
     private Call call;
 
     public RichiestaSupporto(String descrizione, LocalDateTime dataInvio, Registrazione registrazione, StatoRichiesta stato) {

@@ -17,7 +17,7 @@ public class Call {
     private LocalDateTime data;
     private String link;
 
-    @OneToOne
+    @OneToOne(optional = false)
     private RichiestaSupporto richiestaSupporto;
 
     @ManyToOne
