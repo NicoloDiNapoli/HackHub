@@ -77,6 +77,12 @@ GOOGLE_CALENDAR_CREDENTIALS_PATH=/percorso/alle/credenziali.json
 PAYPAL_CLIENT_ID=il_tuo_paypal_client_id
 PAYPAL_CLIENT_SECRET=il_tuo_paypal_client_secret
 ```
+### 3. Compilazione ed Esecuzione
+
+```env
+# Con Maven
+mvn spring-boot:run
+```
 
 ---
 
