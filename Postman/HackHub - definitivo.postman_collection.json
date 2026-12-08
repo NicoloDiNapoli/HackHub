@@ -1,0 +1,1155 @@
+{
+  "info": {
+    "_postman_id": "1d7884e4-017d-45ef-92ac-e9828d38bf17",
+    "name": "HackHub - definitivo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54876336",
+    "_collection_link": "https://go.postman.co/collection/54876336-1d7884e4-017d-45ef-92ac-e9828d38bf17?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 Utenti e Login",
+      "item": [
+        {
+          "name": "01 Registra Olga (Organizzatore - id 1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Olga\",\n  \"cognome\": \"Test\",\n  \"email\": \"olga@test.it\",\n  \"nomeUtente\": \"olga\",\n  \"password\": \"pass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/utenti/registrazione",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "utenti",
+                "registrazione"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Registra Giulia (Giudice - id 2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Giulia\",\n  \"cognome\": \"Test\",\n  \"email\": \"giulia@test.it\",\n  \"nomeUtente\": \"giulia\",\n  \"password\": \"pass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/utenti/registrazione",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "utenti",
+                "registrazione"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Registra Marco (Mentore 1 - id 3)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Marco\",\n  \"cognome\": \"Test\",\n  \"email\": \"marco@test.it\",\n  \"nomeUtente\": \"marco\",\n  \"password\": \"pass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/utenti/registrazione",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "utenti",
+                "registrazione"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Registra Sara (Mentore 2 - id 4)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Sara\",\n  \"cognome\": \"Test\",\n  \"email\": \"sara@test.it\",\n  \"nomeUtente\": \"sara\",\n  \"password\": \"pass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/utenti/registrazione",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "utenti",
+                "registrazione"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Registra Alice (Capo Team Alpha - id 5)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Alice\",\n  \"cognome\": \"Test\",\n  \"email\": \"alice@test.it\",\n  \"nomeUtente\": \"alice\",\n  \"password\": \"pass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/utenti/registrazione",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "utenti",
+                "registrazione"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Registra Bruno (Membro Team Alpha - id 6)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Bruno\",\n  \"cognome\": \"Test\",\n  \"email\": \"bruno@test.it\",\n  \"nomeUtente\": \"bruno\",\n  \"password\": \"pass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/utenti/registrazione",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "utenti",
+                "registrazione"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Registra Dario (Capo Team Gamma - id 7)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Dario\",\n  \"cognome\": \"Test\",\n  \"email\": \"dario@test.it\",\n  \"nomeUtente\": \"dario\",\n  \"password\": \"pass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/utenti/registrazione",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "utenti",
+                "registrazione"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Registra Tommaso(id 8)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nome\": \"Tommaso\",\r\n  \"cognome\": \"Test\",\r\n  \"email\": \"tommaso@test.it\",\r\n  \"nomeUtente\": \"tommaso\",\r\n  \"password\": \"pass123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/utenti/registrazione",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "utenti",
+                "registrazione"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 Login Alice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomeUtente\": \"alice\",\n  \"password\": \"pass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/utenti/accesso",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "utenti",
+                "accesso"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 Team e Inviti",
+      "item": [
+        {
+          "name": "01 Crea Team Alpha (Alice invita Bruno)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomeTeam\": \"Alpha\",\n  \"nomiUtenti\": [\"bruno\"],\n  \"coordinatePagamento\": \"sb-f2pov54221096@personal.example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/team?idCreatore=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "team"
+              ],
+              "query": [
+                {
+                  "key": "idCreatore",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Crea Team Gamma (Dario)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomeTeam\": \"Gamma\",\n  \"nomiUtenti\": [],\n  \"coordinatePagamento\": \"sb-f2pov54221096@personal.example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/team?idCreatore=7",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "team"
+              ],
+              "query": [
+                {
+                  "key": "idCreatore",
+                  "value": "7"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Invita Tommaso a Gamma",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inviti?nomeUtente=tommaso&idTeam=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inviti"
+              ],
+              "query": [
+                {
+                  "key": "nomeUtente",
+                  "value": "tommaso"
+                },
+                {
+                  "key": "idTeam",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Visualizza inviti di Bruno",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inviti?idUtente=6",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inviti"
+              ],
+              "query": [
+                {
+                  "key": "idUtente",
+                  "value": "6"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Visualizza inviti di Tommaso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inviti?idUtente=8",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inviti"
+              ],
+              "query": [
+                {
+                  "key": "idUtente",
+                  "value": "8"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Bruno accetta invito Alpha",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inviti/1?idUtente=6&scelta=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inviti",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "idUtente",
+                  "value": "6"
+                },
+                {
+                  "key": "scelta",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Tommaso accetta invito Gamma",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inviti/2?idUtente=8&scelta=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inviti",
+                "2"
+              ],
+              "query": [
+                {
+                  "key": "idUtente",
+                  "value": "8"
+                },
+                {
+                  "key": "scelta",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 Hackathon e Iscrizioni",
+      "item": [
+        {
+          "name": "01 Crea Hackathon HackUnicam (Olga)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"HackUnicam\",\n  \"regolamento\": \"Regolamento standard\",\n  \"scadenzaIscrizioni\": \"2026-12-07T16:11:11\",\n  \"dataInizio\": \"2026-12-07T17:11:11\",\n  \"dataFine\": \"2026-12-07T18:11:11\",\n  \"luogo\": \"Camerino\",\n  \"premio\": 5,\n  \"dimensioneTeamMax\": 3,\n  \"nomeGiudice\": \"giulia\",\n  \"nomiMentori\": [\"marco\"]\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/hackathon/crea?idOrganizzatore=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "hackathon",
+                "crea"
+              ],
+              "query": [
+                {
+                  "key": "idOrganizzatore",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Aggiungi mentore Sara",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hackathon/1/mentori?idOrganizzatore=1&nomeUtente=sara",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "hackathon",
+                "1",
+                "mentori"
+              ],
+              "query": [
+                {
+                  "key": "idOrganizzatore",
+                  "value": "1"
+                },
+                {
+                  "key": "nomeUtente",
+                  "value": "sara"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Lista Hackathon (salva id H1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hackathon/visualizza",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "hackathon",
+                "visualizza"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Iscrivi Team Alpha in H1",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/team/1/iscrizioni/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "team",
+                "1",
+                "iscrizioni",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Iscrivi Team Gamma in H1",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/team/2/iscrizioni/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "team",
+                "2",
+                "iscrizioni",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 Fase IN_CORSO (Sottomissioni, Call, Segnalazioni)",
+      "item": [
+        {
+          "name": "01 Alpha invia sottomissione",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"linkGit\": \"https://github.com/test/alpha\",\n  \"titolo\": \"Progetto Alpha\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/sottomissioni/hackathon/1/team/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sottomissioni",
+                "hackathon",
+                "1",
+                "team",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Alpha chiede supporto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descrizione\": \"Problema database\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/call/hackathon/1/team/1/richieste",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "call",
+                "hackathon",
+                "1",
+                "team",
+                "1",
+                "richieste"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Marco (Mentore) visualizza richieste",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/call/hackathon/1/richieste?idMentore=3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "call",
+                "hackathon",
+                "1",
+                "richieste"
+              ],
+              "query": [
+                {
+                  "key": "idMentore",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Marco propone call ad Alpha",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": \"2026-12-08T18:00:39\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/call/richieste/1/proposta?idMentore=3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "call",
+                "richieste",
+                "1",
+                "proposta"
+              ],
+              "query": [
+                {
+                  "key": "idMentore",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Alpha legge call proposte",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/call/hackathon/1/team/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "call",
+                "hackathon",
+                "1",
+                "team",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Alice accetta call",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/call/1?idUtente=5&scelta=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "call",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "idUtente",
+                  "value": "5"
+                },
+                {
+                  "key": "scelta",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Marco segnala Team Gamma",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomeTeam\": \"Gamma\",\n  \"descrizione\": \"Uso di codice non consentito\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/hackathon/1/segnalazioni?idMentore=3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "hackathon",
+                "1",
+                "segnalazioni"
+              ],
+              "query": [
+                {
+                  "key": "idMentore",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Organizzatore visualizza segnalazioni",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hackathon/1/segnalazioni?idOrganizzatore=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "hackathon",
+                "1",
+                "segnalazioni"
+              ],
+              "query": [
+                {
+                  "key": "idOrganizzatore",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 Chiusura (Valutazione, Vincitore, Premio)",
+      "item": [
+        {
+          "name": "01 Giudice Visualizza sottomossioni",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/sottomissioni/visualizza?idUtente=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sottomissioni",
+                "visualizza"
+              ],
+              "query": [
+                {
+                  "key": "idUtente",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Giulia valuta Alpha 10",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"voto\": 10,\n  \"giudizio\": \"Ottimo lavoro!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/sottomissioni/hackathon/1/team/1/valutazione?idGiudice=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sottomissioni",
+                "hackathon",
+                "1",
+                "team",
+                "1",
+                "valutazione"
+              ],
+              "query": [
+                {
+                  "key": "idGiudice",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Olga proclama Alpha vincitore",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hackathon/1/vincitore?idOrganizzatore=1&idTeam=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "hackathon",
+                "1",
+                "vincitore"
+              ],
+              "query": [
+                {
+                  "key": "idOrganizzatore",
+                  "value": "1"
+                },
+                {
+                  "key": "idTeam",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Olga emette il premio",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hackathon/1/premio?idOrganizzatore=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "hackathon",
+                "1",
+                "premio"
+              ],
+              "query": [
+                {
+                  "key": "idOrganizzatore",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
