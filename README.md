@@ -86,15 +86,13 @@ mvn spring-boot:run
 
 ---
 
-## Testing End-to-End con Postman
+## Testing con Postman
 
-Per verificare il corretto funzionamento dell'intero ciclo di vita del progetto una volta avviata l'applicazione (`http://localhost:8080`), è disponibile la collezione Postman **`HackHub - test ridotti`**, suddivisa in 5 cartelle sequenziali (`01 Utenti e Login`, `02 Team e Inviti`, `03 Hackathon e Iscrizioni`, `04 Fase IN_CORSO`, `05 Chiusura`).
+Per verificare il corretto funzionamento dell'intero ciclo di vita del progetto una volta avviata l'applicazione (`http://localhost:8080`), è disponibile la collezione Postman **`HackHub - definitivo`**, suddivisa in 5 cartelle sequenziali (`01 Utenti e Login`, `02 Team e Inviti`, `03 Hackathon e Iscrizioni`, `04 Fase IN_CORSO`, `05 Chiusura`).
 
 > **Nota importante sulle date e sulle variabili:** Per permettere al sistema di avanzare correttamente tra i vari stati dell'hackathon (*In iscrizione* --> *In attesa* --> *In corso* --> *In valutazione* --> *Concluso*), **è necessario modificare e valorizzare manualmente le date e gli ID all'interno dei body JSON o delle variabili di collezione** prima di eseguire le relative richieste:
 >
-> * **`h1Scadenza`**, **`h1Inizio`**, **`h1Fine`**: imposta date/ore coerenti al momento del test per creare l'hackathon (es. scadenza tra 1 minuto, inizio tra 2 minuti, fine tra 4 minuti) e attendi il passaggio temporale prima di inviare sottomissioni (fase *In corso*) o valutazioni (fase *In valutazione*).
-> * **`dataCall`**: imposta una data/ora valida per la proposta di call da parte del mentore.
-> * **`inv_bruno_Alpha`**, **`h1`**, **`reqAlpha`**, **`callAlpha`**: valorizza questi ID man mano che vengono restituiti dalle risposte precedenti.
+
 
 ---
 
