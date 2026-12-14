@@ -18,7 +18,7 @@ public interface UtenteRegistratoRepository extends JpaRepository<UtenteRegistra
         return findFirstByNomeUtente(nomeUtente);
     }
 
-    //List<UtenteRegistrato> findAllByNomeIn(List<String> nomi);
+
     List<UtenteRegistrato> findAllByNomeUtenteIn(List<String> nomi);
 
     default List<UtenteRegistrato> cercaUtentiByNomeUtente(List<String> nomiUtente) {

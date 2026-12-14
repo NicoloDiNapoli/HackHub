@@ -5,8 +5,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Data
@@ -27,9 +25,6 @@ public class Registrazione {
 
     @ManyToOne
     private Hackathon hackathon;
-
-    @OneToMany(mappedBy = "registrazione", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<RichiestaSupporto> richiesteSupporto = new ArrayList<RichiestaSupporto>();
 
     public Registrazione(LocalDateTime dataRegistrazione, Team team, Hackathon hackathon) {
         this.dataRegistrazione = dataRegistrazione;

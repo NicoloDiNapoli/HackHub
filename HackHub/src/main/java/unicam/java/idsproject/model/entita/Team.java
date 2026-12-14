@@ -27,9 +27,6 @@ public class Team {
     @OneToMany(mappedBy = "team", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Invito> inviti = new ArrayList<>();
 
-    @OneToMany(mappedBy = "team")
-    private List<Registrazione> registrazioni = new ArrayList<>();
-
     public Team(String nome) {
         this.nome = nome;
     }
